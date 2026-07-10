@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Hardhat build output
+artifacts/
+cache/
+typechain/
+typechain-types/
+
+# Coverage
+coverage/
+coverage.json
+.nyc_output/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.key
+*-keys.json
+*keys.json
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.log
