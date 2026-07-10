@@ -1,0 +1,12 @@
+{
+  "chainId": 2800,
+  "note": "COMPLIANT privacy pool (Privacy Pools + Travel Rule; sanctions-enforcing, NOT an evasion mixer). Denomination WAERE (existing token).",
+  "AereCompliancePoolSP1Verifier": "0xE2D3fa91b680E835c971761ba75Fde0204AEF95E",
+  "AereCompliancePool": "0x79735c31F289F7A4d6Be3E02aaB70B544796D41d",
+  "gateway": "0x9ca479C8c52C0EbB4599319a36a5a017BCC70628",
+  "token": "WAERE 0x7e84d7d66d5da4cfE46Da67CDEeB05B323e1f5e8",
+  "denomination": "1 WAERE",
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "programVKey": "0x00aa183af73a1db9c2a8fb990762dcb907771ae65251e3703f66f1ba3118bdcf",
+  "deployedAt": "2026-07-07T11:30:07.069Z"
+}

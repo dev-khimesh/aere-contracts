@@ -1,0 +1,86 @@
+{
+  "AereMailboxV3": "0x7BF113Ab1BCd2b6da01804764065776e3057605a",
+  "AereIGPV3": "0x5e4B8e9b196B1c7b3Be86148769aB0047c79744c",
+  "localDomain": 2800,
+  "defaultHook": "0x5e4B8e9b196B1c7b3Be86148769aB0047c79744c",
+  "requiredHook": "0x0000000000000000000000000000000000000000",
+  "bootstrapValidator": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "threshold": 1,
+  "beneficiary": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "owner": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "chainId": 2800,
+  "deployedAt": "2026-07-10T12:42:56.188Z",
+  "gasConfigs": [
+    {
+      "name": "ethereum",
+      "domain": 1,
+      "gasOverhead": "150000",
+      "gasPriceAereWei": "30000000000",
+      "quoteAtDefaultGas": "0.006 AERE"
+    },
+    {
+      "name": "optimism",
+      "domain": 10,
+      "gasOverhead": "100000",
+      "gasPriceAereWei": "2000000000",
+      "quoteAtDefaultGas": "0.0003 AERE"
+    },
+    {
+      "name": "bsc",
+      "domain": 56,
+      "gasOverhead": "100000",
+      "gasPriceAereWei": "5000000000",
+      "quoteAtDefaultGas": "0.00075 AERE"
+    },
+    {
+      "name": "polygon",
+      "domain": 137,
+      "gasOverhead": "100000",
+      "gasPriceAereWei": "40000000000",
+      "quoteAtDefaultGas": "0.006 AERE"
+    },
+    {
+      "name": "base",
+      "domain": 8453,
+      "gasOverhead": "100000",
+      "gasPriceAereWei": "2000000000",
+      "quoteAtDefaultGas": "0.0003 AERE"
+    },
+    {
+      "name": "arbitrum",
+      "domain": 42161,
+      "gasOverhead": "200000",
+      "gasPriceAereWei": "1000000000",
+      "quoteAtDefaultGas": "0.00025 AERE"
+    },
+    {
+      "name": "sepolia",
+      "domain": 11155111,
+      "gasOverhead": "150000",
+      "gasPriceAereWei": "10000000000",
+      "quoteAtDefaultGas": "0.002 AERE"
+    }
+  ],
+  "proof": {
+    "quoteDispatchEthereum": "6000000000000000",
+    "dispatchTx": "0xd81c7a763e4e2200a077a0c0d4c41330d0455e203c6bca658ed96a566f122745",
+    "dispatchBlock": 8926222,
+    "messageId": "0xc88585e088df9882ea9ddaaf1e0ed7b72fa62fd7625c248e1e56cfe10f91e543",
+    "events": [
+      "Dispatch",
+      "DispatchId",
+      "GasPayment"
+    ]
+  },
+  "replaces": {
+    "AereMessenger": "0xe54c2329f0786CFE3420c566B646148D25477325 (no quoteDispatch selector, Foundation-owned, kept live)",
+    "AereIGP": "0x61B48615F490A23945988c92835eF35fdD86E837 (unconfigured, Foundation-owned; repair calldata in scripts/hyperlane-v3-foundation-calldata.js)"
+  },
+  "nextSteps": [
+    "Foundation rotates validator set on AereMailboxV3 (addValidator/removeValidator/setThreshold)",
+    "OPTIONAL: Foundation executes configure() calldata on OLD AereIGP to repair quoteGasPayment of the legacy stack (see scripts/hyperlane-v3-foundation-calldata.js)",
+    "Point new Warp Route / intent integrations at AereMailboxV3 (quoteDispatch works here)",
+    "Update sdk-js addresses.ts + docs with AereMailboxV3 + AereIGPV3 (separate change)"
+  ]
+}

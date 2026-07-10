@@ -1,0 +1,15 @@
+{
+  "AereCoinbaseSplitter": "0xb4b0eCe9011613A5b84248a9B42a0f309E6F01Ec",
+  "burnVault": "0x696afDF4f814e6Fd6aa45CE14C498ed9375fB2c6",
+  "burnBps": 3750,
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "chainId": 2800,
+  "deployedAt": "2026-05-31T16:33:02.330Z",
+  "nextSteps": [
+    "Deploy aere-coinbase-forwarder Docker container to each of the 3 validator hosts",
+    "Forwarder sweeps validator coinbase to splitter every ~5 min (configurable)",
+    "Splitter atomically routes 37.5% to AereFeeBurnVault, 62.5% back to validator",
+    "Public dashboard at /network-status.html displays totalBurned in real time"
+  ]
+}

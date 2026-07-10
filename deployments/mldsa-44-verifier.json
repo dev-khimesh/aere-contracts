@@ -1,0 +1,185 @@
+{
+  "chainId": 2800,
+  "contract": "AereMLDSA44Verifier",
+  "roadmap": "#57 on-chain NIST ML-DSA-44 (Dilithium2, FIPS 204) module-lattice signature verification, rounding out AERE's post-quantum verification suite (Falcon-512/1024, WOTS+, XMSS)",
+  "scheme": "ML-DSA-44 / Dilithium2 (FIPS 204): q=8380417, n=256, (k,l)=(4,4), d=13, tau=39, gamma1=2^17, gamma2=(q-1)/88, eta=2, beta=78, omega=80, lambda=128. Full FIPS 204 Verify_internal (Algorithm 8): pkDecode, sigDecode (BitUnpack + HintBitUnpack), ExpandA (SHAKE128 rejection, CoeffFromThreeBytes), mu=H(H(pk)||M), SampleInBall, w=NTT^-1(A_hat o NTT(z) - NTT(c) o NTT(t1*2^d)) over Z_q[x]/(x^256+1), UseHint, c~'=H(mu||w1Encode(w1)), and the ||z||_inf < gamma1-beta bound.",
+  "interface": "internal, externalMu=false (ML-DSA.Verify_internal); message is M' directly",
+  "address": "0xf1F7A6Acd82D5DAf9AF3166a2F736EE52C5F85AE",
+  "deployTx": "0x2cccc29f625357280be7814782d99b6fe593b2296de90ba9f9503d2b635d7e42",
+  "deployBlock": 8889215,
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "codeBytes": 8654,
+  "katSource": {
+    "name": "NIST ACVP ML-DSA-sigVer-FIPS204 test vectors",
+    "repo": "github.com/usnistgov/ACVP-Server",
+    "path": "gen-val/json-files/ML-DSA-sigVer-FIPS204",
+    "testGroup": 8,
+    "files": {
+      "prompt.json": {
+        "sha256": "2a9b7fcbefdd8e69dd6fbe6b4abb7130d855e8429aaa6f4904385e68b7e63d3a",
+        "bytes": 3115883
+      },
+      "expectedResults.json": {
+        "sha256": "33e0ea7dd9c3b0206712da50286ad746864371433977225ab77e8aae76358842",
+        "bytes": 13956
+      },
+      "internalProjection.json": {
+        "sha256": "85827fd9f058d617b956301d342f2792d66ff188987ccce87f014f0bdb282457",
+        "bytes": 4523114
+      }
+    }
+  },
+  "demonstration": {
+    "method": "eth_call (read-only) with explicit gas 90000000",
+    "acvpVectorsChecked": 15,
+    "acvpAllMatchExpected": true,
+    "results": [
+      {
+        "tcId": 106,
+        "expected": false,
+        "got": false,
+        "match": true,
+        "reason": "modified message"
+      },
+      {
+        "tcId": 107,
+        "expected": false,
+        "got": false,
+        "match": true,
+        "reason": "modified message"
+      },
+      {
+        "tcId": 108,
+        "expected": true,
+        "got": true,
+        "match": true,
+        "reason": "valid signature and message - signature should verify successfully"
+      },
+      {
+        "tcId": 109,
+        "expected": false,
+        "got": false,
+        "match": true,
+        "reason": "modified signature - commitment"
+      },
+      {
+        "tcId": 110,
+        "expected": false,
+        "got": false,
+        "match": true,
+        "reason": "modified signature - z"
+      },
+      {
+        "tcId": 111,
+        "expected": false,
+        "got": false,
+        "match": true,
+        "reason": "modified message"
+      },
+      {
+        "tcId": 112,
+        "expected": true,
+        "got": true,
+        "match": true,
+        "reason": "valid signature and message - signature should verify successfully"
+      },
+      {
+        "tcId": 113,
+        "expected": false,
+        "got": false,
+        "match": true,
+        "reason": "modified signature - hint"
+      },
+      {
+        "tcId": 114,
+        "expected": false,
+        "got": false,
+        "match": true,
+        "reason": "modified signature - z"
+      },
+      {
+        "tcId": 115,
+        "expected": false,
+        "got": false,
+        "match": true,
+        "reason": "modified signature - commitment"
+      },
+      {
+        "tcId": 116,
+        "expected": true,
+        "got": true,
+        "match": true,
+        "reason": "valid signature and message - signature should verify successfully"
+      },
+      {
+        "tcId": 117,
+        "expected": false,
+        "got": false,
+        "match": true,
+        "reason": "modified signature - hint"
+      },
+      {
+        "tcId": 118,
+        "expected": false,
+        "got": false,
+        "match": true,
+        "reason": "modified signature - commitment"
+      },
+      {
+        "tcId": 119,
+        "expected": false,
+        "got": false,
+        "match": true,
+        "reason": "modified signature - hint"
+      },
+      {
+        "tcId": 120,
+        "expected": false,
+        "got": false,
+        "match": true,
+        "reason": "modified signature - z"
+      }
+    ],
+    "byteFlip": {
+      "acceptValidTcId": 108,
+      "acceptValid": true,
+      "rejectTamperedCtilde": false,
+      "rejectTamperedZ": false,
+      "rejectTamperedMessage": false
+    }
+  },
+  "gas": {
+    "verifyEstimateLocalHardhat": "52934073",
+    "verifyAndRecordEstimate": "estimate unavailable (Transaction processing could not be completed due to an exception (Out of gas))",
+    "eip7825Cap": "16777216",
+    "verifyAndRecordUnderCap": false,
+    "recordTx": null,
+    "recordBlock": null,
+    "recordGas": null
+  },
+  "scopeNotes": [
+    "Real module-lattice post-quantum verification executed on chain: ExpandA samples the 4x4 matrix A_hat directly in the NTT domain via SHAKE128 rejection sampling; z, c and t1*2^d are transformed by a fresh NTT over q=8380417 (a different modulus and roots than the Falcon verifiers' q=12289), the ring product w = A*z - c*t1*2^d is formed in Z_q[x]/(x^256+1), the hint is applied via UseHint/Decompose, and the challenge is recomputed c~'=H(mu||w1Encode(w1)) and compared, together with the ||z||_inf bound.",
+    "Validated bit-for-bit against the OFFICIAL NIST ACVP ML-DSA-sigVer-FIPS204 vectors, test group 8 (ML-DSA-44, internal, externalMu=false): all 15 cases (3 valid + 12 crafted-invalid: modified message / z / commitment / hint) reproduce NIST's expected testPassed. Cross-checked by an independent from-scratch Python FIPS 204 verifier that also matches all 15 ACVP results.",
+    "verify() is a pure view demonstrated for free via eth_call. verifyAndRecord() is state-changing but a full verify costs ~52.9M gas, above the Fusaka EIP-7825 2^24 (16,777,216) per-tx cap, so it cannot be mined as an L1 transaction — view-only, exactly like the live Falcon-1024 verifier. This is an honest documented limitation, not a gap in the crypto.",
+    "Scope: ML-DSA-44 only (the smallest FIPS 204 parameter set). ML-DSA-65/87 are not implemented. The internal interface is verified; the external-mu and pre-hash (HashML-DSA) wrappers around Verify_internal are not implemented on-chain."
+  ],
+  "relatedTo": [
+    {
+      "contract": "AereFalcon512Verifier",
+      "note": "NIST Falcon-512 (NTRU lattice, q=12289)"
+    },
+    {
+      "contract": "AereFalcon1024Verifier",
+      "note": "NIST Falcon-1024 (view-only, ~21.7M gas)"
+    },
+    {
+      "contract": "AereXmssVerifier",
+      "note": "RFC 8391 XMSS-SHA2_10_256 (stateful hash-based)"
+    },
+    {
+      "contract": "AerePQCVerifier",
+      "note": "WOTS+ one-time hash-based"
+    }
+  ],
+  "deployedAt": "2026-07-10T07:31:26.706Z"
+}

@@ -1,0 +1,17 @@
+{
+  "AereRandomnessBeacon": "0x25b6317efD8C7d425210F56Ee1E204852CD8213C",
+  "AereDrandConsumer": "0xeBA8De4f61c923a2E43eA8d7233Cf8e1Db5911B5",
+  "drandChain": "Quicknet (bls-unchained-g1-rfc9380)",
+  "drandChainHash": "0x52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+  "drandPeriod": 3,
+  "drandGenesis": 1692803367,
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "chainId": 2800,
+  "deployedAt": "2026-05-31T15:42:21.221Z",
+  "notes": [
+    "Phase 1: anyone can submit drand rounds, paying their own gas. Signatures verifiable off-chain at api.drand.sh.",
+    "Phase 2: enable strictVerifyEnabled to require on-chain BLS pairing verification via EIP-2537 precompiles (post-audit).",
+    "Foundation runs ZERO infrastructure. Foundation pays ZERO ongoing cost. Consumers (lottery contracts, NFT mints, fair launches) submit rounds when they need them."
+  ]
+}

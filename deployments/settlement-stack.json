@@ -1,0 +1,17 @@
+{
+  "AereVaultRelayer": "0x9FCA122e87E36D7cba20DbEA7b9b7354A4Cece91",
+  "AereSolverRegistry": "0xDBD29332a9993d2816EF0bD240288E03a8103f3B",
+  "AereSettlement": "0x9C2957b1622567B4802E4AFd4c42FB2ec70dE875",
+  "bootstrapSolver": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "chainId": 2800,
+  "deployedAt": "2026-05-31T17:10:43.356Z",
+  "nextSteps": [
+    "Foundation rotates bootstrap solver to a dedicated solver address (cold-storable hot wallet on an off-chain host)",
+    "Deploy aere-cow-solver Docker container on an off-chain host running the default solver",
+    "Order-book API endpoint at api.aere.network/cow stores open orders in aere-explorer-db (separate schema)",
+    "Update /swap.html with MEV-protected (intent) toggle alongside direct (AereSwap) mode",
+    "Phase 2: add bonded-solver registry for permissionless solver entry"
+  ]
+}

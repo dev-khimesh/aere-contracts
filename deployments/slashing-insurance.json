@@ -1,0 +1,36 @@
+{
+  "chainId": 2800,
+  "contract": "AereSlashingInsurance",
+  "roadmap": "#21 delegator slashing-loss coverage vault (native AERE, not a token)",
+  "address": "0xAd0109A880444519DDbdbFDF3561C624787591bC",
+  "deployTx": "0xfb40f959bb72b91724e79aa5a08935d60ebe839b3ef2732fe33b7916f3d2c20c",
+  "block": 8878182,
+  "codeBytes": 2961,
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T05:58:21.464Z",
+  "constructorInputs": {
+    "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+    "coverageBps": 5000,
+    "perEventCap": "50000000000000000000000",
+    "cooldownSeconds": 86400,
+    "claimDelay": 259200
+  },
+  "readVerification": {
+    "FOUNDATION": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+    "COVERAGE_BPS": "5000",
+    "PER_EVENT_CAP": "50000000000000000000000",
+    "COOLDOWN_SECONDS": "86400",
+    "CLAIM_DELAY": "259200",
+    "coverageFor(100e18)": "50000000000000000000",
+    "available()": "0",
+    "cooldownReady()": true,
+    "nextClaimId()": "0"
+  },
+  "scopeNotes": [
+    "Holds NATIVE AERE only. Mints nothing, has no token units, issues no transferable claim. It is NOT a token.",
+    "Coverage is 2-step + timelocked: Foundation proposeCoverage -> CLAIM_DELAY (3d) during which ANYONE may cancelCoverage -> executeCoverage pays the FROZEN payout to the FROZEN delegator.",
+    "Per-event cap (50,000 AERE) bounds any single payout; global cooldown (1d) bounds the drain rate.",
+    "NO admin withdrawal. The ONLY outflow is executeCoverage paying a delegator named in a claim that survived the public cancel window.",
+    "Trust model mirrors AereInsuranceFund: Foundation key compromise alone = NO loss (community cancels); compromise + a full undetected CLAIM_DELAY = at most PER_EVENT_CAP per COOLDOWN."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "chainId": 2800,
+  "contract": "AereZKMLVerifier",
+  "address": "0xf1BF15d5018a35D21FBB4Ec868f062DF7C06783c",
+  "sp1Verifier": "0x9ca479C8c52C0EbB4599319a36a5a017BCC70628",
+  "sp1VerifierVersion": "v6.1.0 (groth16 selector 0x4388a21c)",
+  "owner": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "model": {
+    "program": "AereZKML-MNIST — private inference of a trained, quantized 784->256->10 MNIST digit MLP",
+    "architecture": "784 -> 256 (ReLU) -> 10, integer/fixed-point (i64), argmax; input pixels 0..255 with 1/255 folded into layer-1 weights",
+    "programVKey": "0x0061443ce273455d0afcdaf1103ea0a52b970d979896dc83d989e71ba7c4bceb",
+    "modelHash": "0xc411e1b34bf0aadbb6c80449afdb0912514c5a21b428df843fea1f65fa0b26a2",
+    "numClasses": 10,
+    "quant": {
+      "S1": 64,
+      "S2": 64,
+      "SHIFT": 7,
+      "input": "raw pixels 0..255, /255 folded into layer1"
+    },
+    "weightsBinBytes": 407592,
+    "floatTestAccuracy": 0.9801,
+    "integerTestAccuracy": 0.9798,
+    "integerTestCorrect": 9798,
+    "testTotal": 10000,
+    "accuracyBps": 9798,
+    "trainedOn": "MNIST training set (60,000 images), accuracy measured on the 10,000-image MNIST test set",
+    "guestCycles": 5216253,
+    "guestCyclesNote": "5.22M cycles with the SP1 keccak precompile hashing the 407,592-byte weight blob for modelHash; the same guest without the precompile is 24.5M cycles and OOMs a 30GB CPU prover.",
+    "keccakPrecompile": "tiny-keccak sp1-patches tag patch-2.0.2-sp1-6.2.0"
+  },
+  "provenImage": {
+    "idx": 0,
+    "trueLabel": 7,
+    "predictedClass": 7,
+    "note": "private 28x28 MNIST test image; only the predicted digit is public, the image is a zkVM witness"
+  },
+  "registerModelTx": "0xc8d91730bac249e39f71878861a9c14ce6a40a06d94282793597c1fea4263624",
+  "onChainVerifyTx": "0x4cb256ed7bf1b4b33ca8e5efae89edc3020b85a367d5cafc894575475e0b497a",
+  "onChainVerifyBlock": 8741874,
+  "onChainVerifyGasUsed": "326492",
+  "onChainResult": true,
+  "deployTx": "0xeb61f79bf9a913a180fc720a2e512fd0acc251958bee725aa4398e057ff7881e",
+  "deployedAt": "2026-07-09T10:50:19.358Z",
+  "supersedes": {
+    "program": "AereZKML toy MLP (4->8->3, hand-picked weights)",
+    "note": "this is a genuinely trained MNIST classifier with measured real test-set accuracy"
+  }
+}

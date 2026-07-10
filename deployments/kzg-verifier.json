@@ -1,0 +1,23 @@
+{
+  "chainId": 2800,
+  "contract": "AereKZGVerifier",
+  "address": "0x6596307BD8f54d9A91FE364EBC3e594F200AC862",
+  "scheme": "EIP-4844 KZG point-evaluation verification via the 0x0A precompile (BLS12-381, official ceremony trusted setup, FIELD_ELEMENTS_PER_BLOB=4096). The contract staticcalls the precompile, enforces the canonical 64-byte return, and keeps an append-only record of verified (sender, versionedHash, z, y).",
+  "kat": {
+    "source": "go-ethereum core/vm/testdata/precompiles/pointEvaluation.json (official EIP-4844 precompile known-answer test, name pointEvaluation1)",
+    "versionedHash": "0x01e798154708fe7789429634053cbf9f99b619f9f084048927333fce637f549b",
+    "z": "0x564c0a11a0f704f4fc3e8acfe0f8245f0ad1347b378fbf96e206da11a5d36306",
+    "y": "0x24d25032e67a7e6a4910df5834b8fe70e6bcfeeac0352434196bdf4b2485d5a1",
+    "commitment": "0x8f59a8d2a1a625a17f3fea0fe5eb8c896db3764f3185481bc22f91b4aaffcca25f26936857bc3a7c2539ea8ec3a952b7",
+    "proof": "0x873033e038326e87ed3e1276fd140253fa08e9fc25fb2d9a98527fc22a2c9612fbeafdad446cbc7bcdbdcd780af2c16a"
+  },
+  "liveCheckValid": true,
+  "liveCheckTamperedRejected": true,
+  "onChainVerifyTx": "0x28d4395ce094c32edcf06a3f0e439fbd6b6a03cf4ea97a4effee6bbe1f8987b8",
+  "onChainVerifyBlock": 8926917,
+  "onChainVerifyGasUsed": "255719",
+  "verificationCount": "1",
+  "deployTx": "0x8c31698a81de49733e6c5167c1cdd81ea279b63705c74f22d70705dc2ce9d47c",
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T12:48:46.579Z"
+}

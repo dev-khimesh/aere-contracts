@@ -1,0 +1,19 @@
+{
+  "AereMessenger": "0xe54c2329f0786CFE3420c566B646148D25477325",
+  "AereIGP": "0x61B48615F490A23945988c92835eF35fdD86E837",
+  "localDomain": 2800,
+  "bootstrapValidator": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "threshold": 1,
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "chainId": 2800,
+  "deployedAt": "2026-05-31T10:10:28.447Z",
+  "nextSteps": [
+    "Foundation rotates validator set: remove bootstrap address, add real validators, setThreshold(N)",
+    "Foundation configures destinations on AereIGP: gasOverhead per chain + gasPriceQuote in AERE",
+    "Deploy AereWarpRoute instances per asset (one collateral on origin, one synthetic on AERE)",
+    "Open PR to hyperlane-xyz/hyperlane-registry to register AERE chain 2800",
+    "Run AereMessenger validator + relayer Docker containers on an off-chain host",
+    "Update website-dist/bridge.html to use AereWarpRoute deposits"
+  ]
+}

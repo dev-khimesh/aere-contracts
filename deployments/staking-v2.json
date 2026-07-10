@@ -1,0 +1,106 @@
+{
+  "network": "AERE mainnet",
+  "chainId": 2800,
+  "contract": "AereStakingV2",
+  "replaces": "0xAbDb01d9A4f41792129b2654Fb6DDB9689360DEc",
+  "replacesReason": "five confirmed bugs in live AereStaking (V1): F2 reward drain on top-up (HIGH), F3 locked validator self-stake (HIGH), F4 re-register bricks delegator unbond (MED), F5 APY ~5x underpay from a 0.1s-block reward constant (MED), plus LOW validator commission silently kept. V1 had 0 validators / 0 staked / 0 balance, so a clean V2 is safe (no migration).",
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T09:52:36.847Z",
+  "sourceSha256": "fa145a98a97ce06a1d1929032b35feab39f37cb28fb75505941ab640b79eea4e",
+  "solc": "0.8.23 (optimizer runs=1, viaIR)",
+  "fixes": {
+    "F2_rewardDrainOnTopUp": {
+      "severity": "HIGH",
+      "v1": "delegate() only set lastClaimBlock on the FIRST delegation; a top-up left it unchanged, so freshly-added stake retroactively earned a full period of rewards (~10x inflation for a 9x top-up).",
+      "v2": "every amount-changing path (_settle) accrues pending rewards and advances lastClaimTime BEFORE changing d.amount, so a top-up earns 0 retroactive reward. Proven: test 'V2 CORRECTS: top-up settles first' (pendingRewards after top-up == reward on the ORIGINAL stake only)."
+    },
+    "F3_lockedSelfStake": {
+      "severity": "HIGH",
+      "v1": "no function returned registerValidator()'s self-stake; unbond/claimUnbonded acted only on delegations, so the bond was locked forever.",
+      "v2": "deregisterValidator() queues the remaining self-stake into the SAME 7-day unbonding queue; claimUnbonded() releases it. Works on an already-slashed-out validator, so residual post-slash self-stake is recoverable. totalStaked decremented by exactly the live self-stake; slashed value stays in the pool (accounted, not orphaned). Proven: tests 'deregisterValidator + claimUnbonded returns the self-stake' and 'slashed-out validator recovers only the POST-slash self-stake'."
+    },
+    "F4_reRegisterBricksUnbond": {
+      "severity": "MED",
+      "v1": "registerValidator() overwrote the whole Validator struct, zeroing totalDelegated while delegations persisted -> delegator unbond underflowed (panic 0x11); also pushed a DUPLICATE into validatorList.",
+      "v2": "re-registration preserves totalDelegated / commissionAccrued / delegations, adds self-stake, and pushes to validatorList exactly once (exists flag). Proven: test 'V2 CORRECTS: re-register preserves totalDelegated ... delegator can still unbond' (validatorCount stays 1)."
+    },
+    "F5_apyUnderpay": {
+      "severity": "MED",
+      "v1": "pendingRewards divided by a hardcoded 315,360,000 blocks/year (assumes 0.1s blocks). Chain runs ~0.5s blocks (measured 0.5055 s/block), so realized APY was ~1.6% vs the intended 8% (exactly 5x low).",
+      "v2": "TIMESTAMP-based accrual: reward = amount * rewardRateBps * secondsElapsed / (10000 * 365 days). Immune to block time. Proven: test 'V2 CORRECTS: 1000 AERE for 1 year accrues exactly 80 AERE (8%)'.",
+      "parameter": "rewardRateBps is OWNER-SETTABLE (default 800 = 8% APY, range 1..MAX_REWARD_RATE_BPS=10000). Foundation tunes tokenomics with no redeploy. Demonstrated live on the twin: 800 -> 500 -> 800."
+    },
+    "LOW_commissionCredited": {
+      "severity": "LOW",
+      "v1": "commission was deducted from each delegator's reward but credited nowhere (silently kept in the pool); no validator claim path.",
+      "v2": "commission accrues to validators[v].commissionAccrued on every settle and is withdrawn via claimCommission(). Proven: test 'commission accrues to the validator on settle and is withdrawable'."
+    }
+  },
+  "apyParameterFlagForFounder": {
+    "note": "V2 sets rewardRateBps default 800 (8% APY, matching the whitepaper / genesis rewardRate). V1's EFFECTIVE realized rate at 0.5s blocks was ~160 bps (~1.6% APY). rewardRateBps is a Foundation-owned tokenomics parameter changeable at any time via setRewardRateBps (range 1..10000 bps). The Founder should CONFIRM 8% is the intended live APY.",
+    "v2DefaultBps": 800,
+    "v1EffectiveBps": 160,
+    "settable": true,
+    "settableRange": "1..10000 bps (0.01%..100% APY)"
+  },
+  "canonical": {
+    "address": "0x1D95eF6D17aeAB732dF914Ba2d018c270BC155FC",
+    "deployTx": "0x50ed73c27ce55dfd42247d93f7082e7c97d7cfc8e1519a92c174b5d68a0a17ef",
+    "deployBlock": 8905995,
+    "owner": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+    "codeBytes": 5789,
+    "readVerification": {
+      "owner": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+      "MIN_VALIDATOR_SELF_STAKE": "500000000000000000000",
+      "MIN_DELEGATION": "1000000000000000000",
+      "UNBONDING_PERIOD": "604800",
+      "SLASH_RATE_BPS": "500",
+      "MAX_COMMISSION_BPS": "5000",
+      "rewardRateBps": "800",
+      "MAX_REWARD_RATE_BPS": "10000",
+      "YEAR": "31536000",
+      "totalStaked": "0",
+      "validatorCount": "0"
+    },
+    "note": "owner = Foundation multisig (matches V1). Full validator lifecycle not driven here (no Foundation key; deployer holds < 500 AERE min self-stake). Behaviour proven by the local test suite against byte-identical logic + the twin below."
+  },
+  "twin": {
+    "address": "0x037f94705E9962fE1502F2D9F0c83a9a83e771C8",
+    "deployTx": "0x505ccbd113ce9b2e582db148c29bb0ecb4561c726a7e89a3aeb83471ffdce0c6",
+    "deployBlock": 8905997,
+    "owner": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+    "runtimeCodeIdenticalToCanonical": true,
+    "runtimeCodeIdenticalToArtifact": true,
+    "setRewardRateBps": {
+      "before": "800",
+      "mid": "500",
+      "after": "800",
+      "tx500": "0xaa7c70354db54a5407540941f7b1fade02aaa3c1e1cd4e31b3f242cfbc9e4553",
+      "tx800": "0x1b0faf6b1988287dacd3e274bd8df2c10774de227337935210763420448ffc92"
+    },
+    "onChainGuardProofs": {
+      "nonOwnerSetRate": "Ownable: caller is not the owner",
+      "nonOwnerSetRate_method": "raw eth_call to twin setRewardRateBps(1600) with from=Foundation (0x0243..f3C3, a non-owner of the twin) via provider.call — genuine on-chain revert. (The deploy script's signer-bound staticCall reported a client-side 'transaction from mismatch' instead; this raw eth_call is the authoritative on-chain proof.)",
+      "rateZero": "Execution reverted (AereStakingV2: rate out of range)",
+      "rateTooHigh": "Execution reverted (AereStakingV2: rate out of range)",
+      "deregisterNonValidator": "Execution reverted (AereStakingV2: not a validator)",
+      "registerBelowMin": "Execution reverted (AereStakingV2: insufficient self-stake)",
+      "claimCommissionNothing": "Execution reverted (AereStakingV2: nothing to claim)"
+    },
+    "note": "owner = deployer so the owner-only F5 parameter (setRewardRateBps) is driven live and access-control + range guards are proven on-chain via eth_call."
+  },
+  "logicIdentityProof": {
+    "method": "no immutables in AereStakingV2 (owner + rewardRateBps are storage), so eth_getCode(canonical) == eth_getCode(twin) == locally-compiled artifact.deployedBytecode EXACTLY. That ties the deployed bytecode to the exact source the 12-test proof suite exercised.",
+    "canonEqTwin": true,
+    "canonEqArtifact": true,
+    "codeBytes": 5789
+  },
+  "proofSuite": "test/audit-fix-v2-staking-2026-07.test.js — 12 passing: each of F2/F3/F4/F5/commission has a V1-reproduces + V2-corrects pair.",
+  "scopeNotes": [
+    "Native AERE only; NOT a token; no minting.",
+    "A validator's own self-stake earns no staking reward (only delegations accrue) — same as V1.",
+    "Rewards + commission are paid from this contract's native balance, which the Foundation must seed until protocol-level minting is wired to consensus — same as V1.",
+    "slash() leaves the slashed AERE in the pool (totalStaked reduced, balance unchanged) as surplus; there is deliberately NO admin withdrawal of principal — same as V1.",
+    "V1 (0xAbDb01...0DEc) stays on-chain (0 usage, harmless). Do NOT use it — it has the five bugs above."
+  ]
+}

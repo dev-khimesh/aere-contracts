@@ -1,0 +1,71 @@
+{
+  "title": "RISC Zero verifier control-root fix + real staged R0 proof recorded",
+  "chainId": 2800,
+  "rpc": "https://rpc.aere.network",
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T11:28:17.550Z",
+  "bug": {
+    "oldVerifier": "0x95cB30f3bdb3187f39203A9907bf707Aef07a1FD",
+    "oldControlRoot": "0xb1f64013f70bbb386a8b3a3d63552c5cb5ea4a549ec7fb1ecc2a031dbf488167",
+    "oldSelector": "0xc27d1bc0",
+    "cause": "deploy-zkverify-v2.js read CONTROL_ROOT from ControlID.sol, which contained a non-canonical root matching no released risc0 version. The wrong root yields selector 0xc27d1bc0, so router.verify(realSeal) reverted SelectorUnknown(0xef6cb709) and no genuine risc0 5.0.0-rc.1 receipt could ever verify.",
+    "status": "DEPRECATED, left in place (Foundation-owned router still routes selector 0xc27d1bc0 to it)"
+  },
+  "correctedVerifier": {
+    "address": "0xb6fD00D88Bf8B08d6371d2D98E0e239B89Ab5B9D",
+    "deployTx": "0xb75d06716fe1356986121aa3d6d3007ba20d894ce16e77834efc8e338f08fc2c",
+    "version": "5.0.0-rc.1",
+    "controlRoot": "0x4ec911509d6e5607f3bc083c61a2274824c71536ecffa208d02a472ffbde5b04",
+    "bn254ControlId": "0x04446e66d300eb7fb45c9726bb53c793dda407a62e9601618bb43c5c14657ac0",
+    "selector": "0xef6cb709",
+    "note": "SELECTOR() == 0xef6cb709 confirms the genuine risc0 5.0.0-rc.1 verifier parameters."
+  },
+  "selfOwnedStack": {
+    "reason": "Canonical RiscZeroVerifierRouter 0x3f7015... and AereProofRegistry 0x0A9b09... are Foundation-owned (owner 0xE04587e0...706d9). The registry's risc0Router is immutable. The deployer key cannot addVerifier on the canonical router nor repoint the immutable registry, so a self-owned router+registry records the proof today.",
+    "router": {
+      "address": "0x62b96F7211F832f47d8Fc0D8317D5867B0Af43E5",
+      "deployTx": "0x17fc8b0a53aa818edd5aef4ea490a4090c555be235fdd37553d032dc47e7983e",
+      "owner": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+      "addVerifierTx": "0x2c21db88d1a848edaa599c07cd3181b99839d4ec3ac024bbef3ac939966450f6",
+      "verifiers_0xef6cb709": "0xb6fD00D88Bf8B08d6371d2D98E0e239B89Ab5B9D"
+    },
+    "registry": {
+      "address": "0x174F616E2048A71408E2491791ef77cd6913bbEf",
+      "deployTx": "0x853cf7bcbcc0a5f2407f8bdfcb78e275316b61b67c3ac22dac6e578bf311db4e",
+      "sp1Gateway": "0x9ca479C8c52C0EbB4599319a36a5a017BCC70628",
+      "risc0Router": "0x62b96F7211F832f47d8Fc0D8317D5867B0Af43E5",
+      "owner": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465"
+    }
+  },
+  "recordedProof": {
+    "proverVersion": "risc0 5.0.0-rc.1 (r0vm 5.0.0-rc.1)",
+    "guest": "factor-guest: proves knowledge of a nontrivial factorization of n=11917497200 (2800*4256249), commits n to journal",
+    "imageId": "0xe8bace5d3d788ab38c8adc370578e480f21a7835638cea2c553dd6e7afa0d24a",
+    "journal": "0x709356c602000000",
+    "journalDigest": "0x81342f91942ccefd52f04f3b44174577f204d9c817de1e308b1b6023b84aed79",
+    "sealSelector": "0xef6cb709",
+    "sealLen": 260,
+    "registerProgramTx": "0x9c5a1179b9765884f4ccf473d141bda5074e047ebbd4ca5e3e1f198e7b4fd377",
+    "submitProofTx": "0xf9269dde7d5fb5a7ac0b7dc012933f3fbd3b6df32098141d0139db64d396e629",
+    "submitStatus": 1,
+    "submitBlock": 8917353,
+    "recordId": 0,
+    "recordSystem": "1 (RiscZero)",
+    "description": "AERE RISC Zero e2e: Groth16 factorization proof, risc0 5.0.0-rc.1"
+  },
+  "verification": {
+    "independentRpcRead": "PASS (chain 2800 public RPC, no server)",
+    "realProof_ethCall": "ACCEPT (router.verify did not revert)",
+    "tamperedJournal_ethCall": "REVERT VerificationFailed() 0x439cc0cd",
+    "tamperedSeal_ethCall": "REVERT VerificationFailed() 0x439cc0cd"
+  },
+  "foundationRepointQueued": {
+    "why": "Makes the canonical Foundation-owned registry 0x0A9b09... able to record R0 proofs by routing selector 0xef6cb709 to the corrected verifier. Deployer cannot execute (router owner is Foundation).",
+    "to": "0x3f7015BC3290e63F7EC68ecF769b00aB296a249C",
+    "function": "addVerifier(bytes4 selector, address verifier)",
+    "args": { "selector": "0xef6cb709", "verifier": "0xb6fD00D88Bf8B08d6371d2D98E0e239B89Ab5B9D" },
+    "calldata": "0xd0a6af30ef6cb70900000000000000000000000000000000000000000000000000000000000000000000000000000000b6fd00d88bf8b08d6371d2d98e0e239b89ab5b9d",
+    "signer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9"
+  },
+  "gasSpentAere": "0.004086687200470414"
+}

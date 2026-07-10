@@ -1,0 +1,17 @@
+{
+  "AereSpokePool": "0xCAB1DBA5f6F06198000C20a974d675f1B3181AbD",
+  "AereERC7683": "0x67Fb9830e3a2BC06cEb641cfF3beD87b273ccb29",
+  "AereMessenger": "0xe54c2329f0786CFE3420c566B646148D25477325",
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "chainId": 2800,
+  "deployedAt": "2026-05-31T10:25:30.552Z",
+  "nextSteps": [
+    "Foundation enrolls remote SpokePool addresses per destination chain via SP.enrollRemoteSpokePool(chainId, bytes32(spokePool))",
+    "Foundation enrolls remote routers on AereMessenger (deposits/fills relay through it)",
+    "Open PR to across-protocol/contracts to add AERE to the official Across registry",
+    "Wait for Across solver network onboarding (~2-4 weeks)",
+    "Deploy bridge.html intent UI that calls AereERC7683.open() with EIP-712 user signatures",
+    "Until then, the SpokePool is callable directly by integrators that maintain their own solvers"
+  ]
+}

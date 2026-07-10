@@ -1,0 +1,89 @@
+{
+  "network": "AERE mainnet",
+  "chainId": 2800,
+  "contract": "AereDACommitteeV2",
+  "replaces": "0xC2a0e6f38084A08CcA768C01af3bFB52C5e99A43",
+  "replacesReason": "finding #9 FAIL-OPEN: removeMember clamped threshold to 0, then attest([]) forged availability with zero committee signatures",
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T09:01:10.510Z",
+  "canonical": {
+    "address": "0xFADfDfF4c5db5f8e16315E3fbfA508f2cb89B1eE",
+    "admin": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+    "deployTx": "0x0355ca2adb21886ffb764e55c36852558c0330f6ee4f97ff33f42fb1e011589e",
+    "deployBlock": 8899888,
+    "codeBytes": 3082,
+    "committee": {
+      "threshold": 2,
+      "memberCount": 3,
+      "members": [
+        "0x6592c12475f3020A47893b43892691dD14B9C8de",
+        "0x70a59562451A12682746141D04bD5187d1b4312F",
+        "0xA7086C8b8CA61fd08B025F3182F63fb782d8db14"
+      ],
+      "memberKeysNote": "Throwaway demo signer keys were generated off-repo and never committed; only the public addresses above are recorded.",
+      "note": "Throwaway demo keys generated in-memory. In production the committee is external, independent operators and admin is the Foundation multisig."
+    },
+    "demonstration": {
+      "rollupId": "0xea2fbef4b16014d0d668f274dfd207731f72f8523b8a2aac5705b947799eb69c",
+      "epoch": "1",
+      "dataCommitment": "0x99255c02f1b47fa0178c1c07b29c7ef2216a10cc6336817fb13dbfadfa1ee353",
+      "innerDigest": "0x919ecaa4cb21b0a9dbeea5cd7cbfc74be3b2bb34adb7e2f9ba8bf64b49804c02",
+      "signatures": [
+        "0xe5dde882e65ca23c227068f86987b0964f98d118abd0252d7be1bd6818ef5e465172492989e9723da022ad2d0a6f3e254fde00b779ca8a83fa11289cc773317d1c",
+        "0x81519830e56c1dfb82ff4cfc0386184a253c0efd53aaf1b620918090950b486d16652d9b85357af8c2ceae2701840b544c9d8baa45262ede10f1f6ca3d159ccb1c"
+      ],
+      "accept": {
+        "attestTx": "0x01f3d27923382865cb8e6d12a12a3dcfbdc7dc98b02606588ffac64685b75684",
+        "attestBlock": 8899889,
+        "attestGasUsed": "131372",
+        "isAvailable": true,
+        "signaturesCounted": "2"
+      },
+      "reject_Mminus1": {
+        "method": "eth_call attest() with 1 signature (threshold 2)",
+        "revert": "Execution reverted",
+        "decodedError": "ThresholdNotMet(1, 2)",
+        "selector": "0xb7842ce0"
+      },
+      "empty_forgePathClosed": {
+        "method": "eth_call attest() with [] (the V1 forge path)",
+        "revert": "Execution reverted",
+        "decodedError": "EmptySignatureSet()",
+        "selector": "0xc0e8691c"
+      }
+    }
+  },
+  "attackProbe": {
+    "address": "0xE8Ce029FC7C0588F734345DDd1C7b7b6859A3c10",
+    "deployTx": "0xd11751e24009fdcb0c0487cab0cf0b716360de9ea4914a90f624c0c0bbf32d72",
+    "deployBlock": 8899890,
+    "members": [
+      "0x2Bd9538bC1BDf6459F9686701DfAd3e97733F4B2",
+      "0xf0349AF66Ee7Ebd89Fc95F2099Cb749c7c2b9BD5",
+      "0xfbdeF961651Ee08B04C8Ec90f1c2C1f82bf1a1d7"
+    ],
+    "removeMember1Tx": "0x0d1ed4924dae835d57ad34dbae9d4bc621500c89c5c50057bbeac34e8c5f8897",
+    "memberCountAfterRemove1": "2",
+    "removeToZeroAttack": {
+      "method": "eth_call removeMember() that would drop memberCount(2) below threshold(2)",
+      "revert": "Execution reverted",
+      "decodedError": "WouldBreakThreshold(1, 2)",
+      "selector": "0x8d8048fb"
+    },
+    "thresholdStill": "2",
+    "empty_reverts": "EmptySignatureSet() [selector 0xc0e8691c]",
+    "note": "Throwaway. Proves removeMember can never drive threshold to 0 (WouldBreakThreshold) and attest([]) is always rejected."
+  },
+  "queuedFoundationAction": {
+    "why": "In production the registrar (admin) role should be the Foundation multisig, not the deployer. This calldata hands admin over; execute from the Foundation key.",
+    "to": "0xFADfDfF4c5db5f8e16315E3fbfA508f2cb89B1eE",
+    "method": "transferAdmin(address)",
+    "arg": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+    "calldata": "0x75829def0000000000000000000000000243a4f47d44b40b65d33f20329de20d00c6f3c3"
+  },
+  "scopeNotes": [
+    "HONEST SCOPE: VALIDIUM-grade data availability. A TRUSTED committee attests batch data is available off-chain. NOT trustless DA sampling. As centralized as the committee.",
+    "V2 closes the fail-open hole: threshold can never reach 0 (invariant memberCount >= threshold >= 1), removeMember reverts before it would break the threshold, and attest([]) is rejected. The ONLY path to available==true remains attest() with >= M distinct member sigs, M >= 1.",
+    "V1 (0xC2a0e6...9A43) stays on-chain (0 real usage, harmless). Do NOT use it — it forges availability with zero sigs after the removeMember-to-zero attack."
+  ]
+}

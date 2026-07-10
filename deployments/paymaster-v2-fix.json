@@ -1,0 +1,53 @@
+{
+  "network": "AERE mainnet",
+  "chainId": 2800,
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T08:11:46.349Z",
+  "note": "Bug-fix redeploys of the paymaster stack. The V1 contracts stay on-chain (fail-closed, harmless). Relayer + website should point at the V2 addresses.",
+  "AereStakeQuotaPaymasterV2": {
+    "address": "0xE50464ca7E8E7F542D1816B3172a2330cFE384E8",
+    "deployTx": "0xfc22a66b8ec743c22b47903f728775831b82ea7a1e5fe8f6e18e1e6fa44d551b",
+    "deployBlock": 8894022,
+    "owner": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+    "constructorArgs": {
+      "entryPoint": "0x19773ba45287A64B05d0BCBD59D1371BF51Bd5D2",
+      "staking": "0xAbDb01d9A4f41792129b2654Fb6DDB9689360DEc",
+      "lockedStaking": "0x21108c28A849b05aE6b7a3a5bc435C9Bc897E7Ad"
+    },
+    "replaces": "0xD16C86D792444c2667A26dB62f01b90FC0DaB87b",
+    "fixes": {
+      "F1_HIGH": "V1 called IAereStaking.balanceOf(address) which does not exist on the real AereStaking (0xAbDb...DEc). Confirmed live: balanceOf reverts. V2 sums real delegations(validator,delegator).amount across validatorList (bounded) + validators(user).selfStake.",
+      "F2_HIGH": "V1's IAereLockedStaking.getLock declared (uint8 tier, uint256 amount, ...); the real AereLockedStaking (0x2110...7Ad) returns (uint256 amount, uint64 startedAt, uint64 unlockAt, uint8 tier, bool withdrawn). Mis-decoding the first word (amount) as uint8 hard-reverts (not caught by try/catch), bricking any real locker. V2 matches the real field order exactly.",
+      "F3_MED": "Unbounded lock loop. V2 caps the lock scan at MAX_LOCKS_SCANNED=100 and the validator scan at MAX_VALIDATORS_SCANNED=100."
+    }
+  },
+  "AereTokenPaymasterV2": {
+    "address": "0x217f56a5b0C7f35abe4D2fff924A6c13B85d7243",
+    "deployTx": "0x155684d931580dafbc4437d6f1a7832461adaa8f11dccba14663056f6fffcd31",
+    "deployBlock": 8894023,
+    "owner": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+    "constructorArgs": {
+      "entryPoint": "0x19773ba45287A64B05d0BCBD59D1371BF51Bd5D2",
+      "oracle": "0xf0A13823A4bFa86358Fe30aaf1f44A36AcbCf399"
+    },
+    "replaces": "0xEb6e2Eb24e597C85392DdCD68a1F9b654FffdcB2",
+    "fixes": {
+      "MED": "V1.withdrawToken used IERC20(token).transferFrom(address(this), to, amount), which needs a self-allowance that is never set, so collected ERC-20 gas revenue was permanently stuck. V2.withdrawToken uses transfer(to, amount)."
+    }
+  },
+  "v1RealGetterUsed": "AereStaking exposes NO single-arg total getter; V2 uses validatorCount() + validatorList(i) + delegations(validator,delegator) + validators(user).selfStake",
+  "getLockFieldOrderConfirmed": "(uint256 amount, uint64 startedAt, uint64 unlockAt, uint8 tier, bool withdrawn)",
+  "liveLockProof": {
+    "lockedStaking": "0x21108c28A849b05aE6b7a3a5bc435C9Bc897E7Ad",
+    "staker": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+    "lockId": 0,
+    "stakeTx": "0xbf0fbf4d10f389bb5095374ab60b5eb38bb0c2e103c6f53c6d4da519a1cd92d4",
+    "stakedAmountWei": "1000000000000000000",
+    "v1_stakedOf": "REVERT (live bug reproduced): Execution reverted",
+    "v2_stakedOf": "1000000000000000000",
+    "v2_dailyQuota": "0",
+    "earlyExitTx": "0x5ce8307f643bff199000e67797e6e828d8ffa826afbf88d82489caef5d44b83e",
+    "recovered": true,
+    "verdict": "PASS"
+  }
+}

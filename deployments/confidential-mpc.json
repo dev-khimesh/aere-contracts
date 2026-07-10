@@ -1,0 +1,119 @@
+{
+  "chainId": 2800,
+  "contract": "AereConfidentialCompute",
+  "address": "0x2120350c124e4Cae2C9FfBB6E4942DB1d380c287",
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployTx": "0xff732001bd462590a7e3032fcb45761f1d3a8108b52ef15fc5055c2e705600fd",
+  "registerTx": "0x4201c9354b042f4f5fda4bd762ad66b154aa177a6b1ada32591fd74f98d07f85",
+  "setThresholdTx": "0x605cf538162984f92566f69e00378083abe45502377c2c5523fa5aa9fc34ddd8",
+  "committee": [
+    "0xA0E88EcD0F61269b33bE37D94047DEE71A6CF7cc",
+    "0x8793fef38c675999802aeB2d7Af6FaC050e8C269",
+    "0x453178cd90167624e01FB5064b7eE5a05fE5093f",
+    "0xdF88CcB4b35f8D300901855D22d52eBBfAC13740",
+    "0xD6310E5e7eD1eaB0983a7516494e2Ced709e252E"
+  ],
+  "committeeCount": 5,
+  "signatureThreshold": 4,
+  "mpcReconstructionThreshold": 3,
+  "fieldModulus": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+  "fieldModulusName": "BN254 (alt_bn128) scalar field prime",
+  "scope": "Threshold-MPC confidential-compute layer. A committee of N reference nodes jointly evaluates an agreed arithmetic circuit over parties' PRIVATE inputs using real Shamir secret sharing (BN254 scalar field) and a real BGW multiplication gate (local degree-2d product, then re-share and reduce back to degree-d with the public Lagrange reduction vector). No single node, and no colluding minority of at most t-1 = d nodes, ever learns any input; only the agreed public outputs are revealed. THREAT MODEL: SEMI-HONEST (honest but curious), secure against a colluding minority; NOT malicious-secure (no MACs / cheater detection). The MPC runs OFF chain; this contract verifies a quorum of committee ECDSA signatures over the EIP-712 canonical result and records it. The chain does NOT re-execute the MPC and does NOT verify input confidentiality (that is provided by the secret sharing). No owner backdoor can forge a result. Foundation-run committee initially, as centralized as AERE consensus today, decentralizing as the committee grows. Demo circuit: confidential quadratic voting/funding tally revealing only sum(v) and sum(v^2). This is a confidential arithmetic PRIMITIVE, not a general confidential VM/fhEVM. TEE path NOT built: the reference host is an AMD EPYC-Rome cloud guest with no usable SEV-SNP/TDX/SGX attestation, so the pure-software secret-sharing path is used instead.",
+  "threatModel": "semi-honest, secure against a colluding minority < t; not malicious-secure",
+  "demoCircuit": "confidential quadratic voting: reveal only sum(v) and sum(v^2); sum(v^2) uses a real BGW multiplication per voter",
+  "teePath": "not built: AMD EPYC-Rome cloud guest has no usable SEV-SNP/TDX/SGX attestation",
+  "deployedAt": "2026-07-09T22:38:55.936Z",
+  "sessions": [
+    {
+      "note": "Real end-to-end session across 5 committee node PROCESSES on the AERE server. 6 parties secret-shared PRIVATE votes to the committee (one Shamir share per node); the committee computed the aggregates via real BGW MPC (one squaring multiplication per voter), threshold-signed the EIP-712 result, and one relayer submitted it. Only the public aggregates are recorded; individual votes were never revealed and no node held more than one share per input.",
+      "sessionId": "1783636770001",
+      "circuitId": "0xd57ce3b531fe1751852f510f4b8abb2cc55e208ebc0553fdd9e1315d7dc84907",
+      "numVoters": 6,
+      "publicOutputs": {
+        "sum": "63",
+        "sumOfSquares": "867"
+      },
+      "plaintextOracle": {
+        "sum": "63",
+        "sumOfSquares": "867"
+      },
+      "matchesOracle": true,
+      "committeeSignatures": 5,
+      "submittedSignatures": 5,
+      "quorumThreshold": 4,
+      "submitTx": "0x7e9328afcd6840d8477933ca3ca0af0d4bbbca407e2a48840f1372656df0e610",
+      "submitBlock": 8826062,
+      "submitStatus": 1,
+      "finalized": true,
+      "storedOutputs": {
+        "sum": "63",
+        "sumOfSquares": "867"
+      }
+    }
+  ],
+  "adversarial": {
+    "note": "On-chain adversarial probe against the live verifier. Each case ran a fresh real committee session; the accept case submitted an exact quorum; the reject cases were shown both by eth_call staticCall (deterministic revert reason) AND by a REAL transaction that mined FAILED (status 0).",
+    "contract": "0x2120350c124e4Cae2C9FfBB6E4942DB1d380c287",
+    "quorumThreshold": 4,
+    "acceptValidQuorum": {
+      "sessionId": "1783636775101",
+      "publicOutputs": {
+        "sum": "25",
+        "sumOfSquares": "165"
+      },
+      "numSigs": 4,
+      "staticCallReverts": false,
+      "tx": "0x14455bb4b301c1a11ecc70eafb6304bfe77fb5bed126c10e3afa02ef09e357a9",
+      "status": 1,
+      "block": 8826071,
+      "finalized": true
+    },
+    "rejectInsufficient": {
+      "sessionId": "1783636775102",
+      "numSigs": 3,
+      "quorumThreshold": 4,
+      "staticCallReverts": true,
+      "staticReason": "insufficient signatures",
+      "realTx": "0x0e394dc2bb6375f98cc56a1debf948f46e3f60b45dbc70173f6dfe3ae1f36157",
+      "realStatus": 0,
+      "realBlock": 8826080,
+      "finalized": false
+    },
+    "rejectForged": {
+      "sessionId": "1783636775103",
+      "numSigs": 4,
+      "forgedSigner": "0xC05f032483D8D34ebe993487C51D698b29A909Ae",
+      "staticCallReverts": true,
+      "staticReason": "signer not committee",
+      "realTx": "0xd13369888ea8789e506d41b44d303fdf1bdef22cd5207ab18d4bd4c129c092e3",
+      "realStatus": 0,
+      "realBlock": 8826089,
+      "finalized": false
+    }
+  },
+  "harness": {
+    "note": "In-memory harness (foundation-ops/mpc-committee/harness.js) runs the SAME BGW code across 5 (t,n) configs: 2/3, 2/5, 3/5, 3/7, 4/7.",
+    "quadraticVotingTrials": 1500,
+    "realSquaringMultiplications": 6812,
+    "quadraticVotingMismatches": 0,
+    "randomCircuitTrials": 1500,
+    "realMultiplicationsAcrossDepth": 4837,
+    "randomCircuitMismatches": 0,
+    "fullWidthFieldTrials": 250,
+    "fullWidthMismatches": 0,
+    "reconstructionTrials": 500,
+    "reconstructionMismatches": 0,
+    "perfectSecrecy": "PROVEN: any t-1 shares consistent with every secret",
+    "nodeViewConfidentiality": "each node holds 1 share/input < reconstruction threshold"
+  },
+  "ownerNote": "Owner = deployer 0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465 (an existing funded chain-2800 deployer, not the Foundation multisig). Owner can register/remove committee keys and set the quorum, but CANNOT forge a session result.",
+  "committeeKeys": "Committee ECDSA signing keys generated off-repo in a restricted-permission directory; private keys never committed. Only public addresses are on chain.",
+  "tnConfigsTested": [
+    "2/3",
+    "2/5",
+    "3/5",
+    "3/7",
+    "4/7 (harness)",
+    "deployed committee n=5, MPC t=3 (d=2), on-chain quorum 4"
+  ]
+}

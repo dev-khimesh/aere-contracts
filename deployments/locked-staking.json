@@ -1,0 +1,20 @@
+{
+  "AereLockedStaking": "0x21108c28A849b05aE6b7a3a5bc435C9Bc897E7Ad",
+  "APY_BPS": [
+    1000,
+    1500,
+    2200,
+    3000
+  ],
+  "DURATIONS_DAYS": [
+    30,
+    90,
+    180,
+    365
+  ],
+  "minStake": "1 AERE",
+  "deployedAt": "2026-05-30T10:02:15.592Z",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "chainId": 2800
+}

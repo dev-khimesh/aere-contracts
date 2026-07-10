@@ -1,0 +1,41 @@
+{
+  "chainId": 2800,
+  "contract": "AereFalcon1024Verifier",
+  "roadmap": "#29 NIST Falcon-1024 on-chain lattice signature verifier",
+  "address": "0xF0aFA59BaB2058e4B6e6B424b7f76750F1F66e36",
+  "scheme": "NIST Falcon-1024 (round-3) lattice signature verifier, fully on-chain: SHAKE256 HashToPoint, 14-bit / 1793-byte public-key decode, compressed-signature (comp_decode) decode, negacyclic NTT multiply mod q=12289 in Z_q[x]/(x^1024+1), centering, and l2-norm bound check (||(s1,s2)||^2 <= 70265242).",
+  "kat": {
+    "source": "falcon1024-KAT.rsp (Falcon round-3 NIST submission)",
+    "rspSha256": "036a0bf5260573cec44977284dfef756cd1143db9961b981bd1fb55828acb20d",
+    "vector0": {
+      "mlen": 33,
+      "pkBytes": 1793,
+      "compSigBytes": 1229,
+      "normSq": "59500586",
+      "bound": 70265242
+    },
+    "vector1": {
+      "normSq": "59842484"
+    },
+    "independentOracle": "oracle arrays (c,h,s2,s1) and norms produced by an independent verifier (OpenSSL SHAKE256 + schoolbook negacyclic convolution), matched bit-for-bit by the contract's assembly-keccak + NTT path in the hardhat KAT test."
+  },
+  "liveVerify": {
+    "verify(vec0 valid)": true,
+    "verifySignedMessage(vec0 valid)": true,
+    "verifySignedMessage(vec0 tampered) rejected": true,
+    "verifySignedMessage(vec1 valid)": true,
+    "verifySignedMessage(vec1 wrong pk) rejected": true,
+    "method": "eth_call (read-only)"
+  },
+  "verifyAndRecordNote": "verifyAndRecord (state-changing) needs ~21.7M gas and exceeds the AERE L1 EIP-7825 per-tx gas cap (2^24 = 16,777,216), so it cannot be mined as an L1 transaction. The pure verify()/verifySignedMessage() views are the canonical verification interface and run via eth_call (not subject to the tx cap).",
+  "deployTx": "0xf4515252410dad043c3104a93ea9198da20f384dd4b31d16d18e15eca62456ad",
+  "block": 8878027,
+  "codeBytes": 7334,
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T05:57:06.149Z",
+  "relatedTo": {
+    "contract": "AereFalcon512Verifier",
+    "address": "0x4E8e9682329e646784fB3bd01430aA4bA54D8fFC",
+    "note": "degree-512 sibling; this is the degree-1024 (higher security) verifier."
+  }
+}

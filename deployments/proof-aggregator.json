@@ -1,0 +1,65 @@
+{
+  "chainId": 2800,
+  "contract": "AereProofAggregator",
+  "address": "0x6a260238890E740dB12b371E0C5d17a2470F84C5",
+  "sp1Verifier": "0x9ca479C8c52C0EbB4599319a36a5a017BCC70628",
+  "sp1VerifierVersion": "v6.x (groth16 selector 0x4388a21c)",
+  "owner": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "aggregation": {
+    "note": "REAL recursive SP1 aggregation: ONE Groth16 proof attesting that N real, distinct inner SP1 proofs (from the production programs on chain 2800) were each verified in-zkVM via verify_sp1_proof.",
+    "aggProgramVKey": "0x003a70854f258b13c6612b0272421f2d7d97f90eee63e124864c80be61a2672c",
+    "innerCount": 3,
+    "compositeDigest": "0x8e246396a2f40c837501d06c965163db644284ffc877d7cd0d38681b612b4e36",
+    "compositeFormula": "sha256( u32_be(n) || (koalabearVKeyDigest_i || sha256(publicValues_i)) for i in 0..n )",
+    "publicValues": "0x8e246396a2f40c837501d06c965163db644284ffc877d7cd0d38681b612b4e36",
+    "proofSelector": "0x4388a21c",
+    "inner": [
+      {
+        "program": "zkscreen",
+        "onChainVKey": "0x006a211015aee2b90b82d266bef3aa6944551b06c488d86e895489b1dde3e5b7",
+        "koalabearVKeyDigest": "0x3510880a6bb8ae42705a4cd76f3aa69422a8d836122361ba12a913635de3e5b7",
+        "publicValuesSha256": "0xe4d363f0108963cb592f1c592d855a46b6d9579cccef2d4689b93c2441c78d88",
+        "publicValuesLen": 128
+      },
+      {
+        "program": "over18",
+        "onChainVKey": "0x005aa94ac711bc65d0755b3a94f3622a6e8c76e2cdd708c29869587f633343c5",
+        "koalabearVKeyDigest": "0x2d54a563446f19740eab67524f3622a67463b716375c230a30d2b0fe633343c5",
+        "publicValuesSha256": "0x44d77dcf2f60c490ffad39fb2cbe75648ae3c402ce6cbe1ac29f6525af3c6ce6",
+        "publicValuesLen": 128
+      },
+      {
+        "program": "zkml-mnist",
+        "onChainVKey": "0x0061443ce273455d0afcdaf1103ea0a52b970d979896dc83d989e71ba7c4bceb",
+        "koalabearVKeyDigest": "0x30a21e711cd157425f9b5e2203ea0a525cb86cbc625b720f3313ce3727c4bceb",
+        "publicValuesSha256": "0xa04ed64252a5388bee0a757a0c2f83da7594cfaee6c7c25e6b873f46f43aad7e",
+        "publicValuesLen": 128
+      }
+    ]
+  },
+  "registerAggProgramTx": "0x223960cbd60299dc9e09d1609d9be6195067257e70894f1df4460b4bc5e4876c",
+  "registerInnerProgramTxs": [
+    {
+      "program": "zkscreen",
+      "tx": "0xe5ebb1b06a54251389e7e38dbcda84daafce2da5c6acd4f9e86be146cefb9066",
+      "block": 8811937
+    },
+    {
+      "program": "over18",
+      "tx": "0xb64877c222db339ba55e8798943c5536836a1115aac611d397364603be368882",
+      "block": 8811939
+    },
+    {
+      "program": "zkml-mnist",
+      "tx": "0xb4f7b2503911e804d6d8663cb3ffb09a9fe417afba63909048cdb107d83bbb16",
+      "block": 8811941
+    }
+  ],
+  "onChainVerifyTx": "0xde4c102ab86567bfb7b384a784c049bf6ded33378e0b71acc0bfe97b7b8d4b39",
+  "onChainVerifyBlock": 8811943,
+  "onChainVerifyGasUsed": "387858",
+  "onChainResult": true,
+  "deployTx": "0x1fc79d824c75c2e16cfdf65eac2cb37e300d540e8b39985ce22f360462b2f929",
+  "deployedAt": "2026-07-09T20:40:34.924Z"
+}

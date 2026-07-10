@@ -1,0 +1,7 @@
+{
+  "AereFeeBurnVault": "0x696afDF4f814e6Fd6aa45CE14C498ed9375fB2c6",
+  "deployedAt": "2026-05-30T22:38:07.069Z",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "chainId": 2800,
+  "note": "Stateless sink — no admin, no withdraw. Any AERE/ERC20 sent here is permanently held; call sweepToZero() to send accumulated AERE to 0x0."
+}

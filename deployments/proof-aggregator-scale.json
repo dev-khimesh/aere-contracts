@@ -1,0 +1,164 @@
+{
+  "chainId": 2800,
+  "contract": "AereProofAggregator",
+  "address": "0x6a260238890E740dB12b371E0C5d17a2470F84C5",
+  "sp1Verifier": "0x9ca479C8c52C0EbB4599319a36a5a017BCC70628",
+  "sp1VerifierVersion": "v6.x (groth16 selector 0x4388a21c)",
+  "note": "REAL recursive SP1 aggregation AT SCALE: ONE Groth16 proof attesting that 10 real inner SP1 proofs (production programs on chain 2800, each instance a DISTINCT statement: distinct user address, attestation time and credential values) were each verified in-zkVM via verify_sp1_proof.",
+  "aggregation": {
+    "aggProgramVKey": "0x003a70854f258b13c6612b0272421f2d7d97f90eee63e124864c80be61a2672c",
+    "innerCount": 10,
+    "compositeDigest": "0x11ee0c089c223aca62a6db85a3299e9d8160c72bdeb83e84e44642a4a37aa1fb",
+    "compositeFormula": "sha256( u32_be(n) || (koalabearVKeyDigest_i || sha256(publicValues_i)) for i in 0..n )",
+    "publicValues": "0x11ee0c089c223aca62a6db85a3299e9d8160c72bdeb83e84e44642a4a37aa1fb",
+    "proofSelector": "0x4388a21c",
+    "baseUser": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+    "baseAttestedAt": 1783686456,
+    "userDerivation": "user_i = keccak256('aere-agg-scale-2026-07-10' || baseUser || u32_be(i))[12..32]",
+    "timings": {
+      "aggregationGroth16Seconds": 526.1,
+      "innerProveSecondsTotal": 988,
+      "totalWallSeconds": 1549.4
+    },
+    "inner": [
+      {
+        "instance": 0,
+        "program": "zkscreen",
+        "onChainVKey": "0x006a211015aee2b90b82d266bef3aa6944551b06c488d86e895489b1dde3e5b7",
+        "koalabearVKeyDigest": "0x3510880a6bb8ae42705a4cd76f3aa69422a8d836122361ba12a913635de3e5b7",
+        "publicValuesSha256": "0x024836c9d1c8d5c02b46aae7afec5b6e1f335688f9b81d754ba547fc0c7a00a1",
+        "publicValuesLen": 128,
+        "user": "0x76a0a318dc43bb411e799b7da03e3d15d49695fb",
+        "attestedAt": 1783686456,
+        "params": "",
+        "proveSeconds": 73.5
+      },
+      {
+        "instance": 1,
+        "program": "zkscreen",
+        "onChainVKey": "0x006a211015aee2b90b82d266bef3aa6944551b06c488d86e895489b1dde3e5b7",
+        "koalabearVKeyDigest": "0x3510880a6bb8ae42705a4cd76f3aa69422a8d836122361ba12a913635de3e5b7",
+        "publicValuesSha256": "0xbc046b7fd93b5d3b9192b2aeaf6f7b48b11eaaa080240a7da6af9689ddff025f",
+        "publicValuesLen": 128,
+        "user": "0x96a2ab361a088d8f875d64ef376518058497d6c6",
+        "attestedAt": 1783686396,
+        "params": "",
+        "proveSeconds": 72.5
+      },
+      {
+        "instance": 2,
+        "program": "zkscreen",
+        "onChainVKey": "0x006a211015aee2b90b82d266bef3aa6944551b06c488d86e895489b1dde3e5b7",
+        "koalabearVKeyDigest": "0x3510880a6bb8ae42705a4cd76f3aa69422a8d836122361ba12a913635de3e5b7",
+        "publicValuesSha256": "0xc77538fd951e9e577cadbec7f1b34804177954645f82f6c5e6ec4516828934d8",
+        "publicValuesLen": 128,
+        "user": "0x399b574a905d03c6063acb5674f4df99f53e4ec5",
+        "attestedAt": 1783686336,
+        "params": "",
+        "proveSeconds": 72.8
+      },
+      {
+        "instance": 3,
+        "program": "zkscreen",
+        "onChainVKey": "0x006a211015aee2b90b82d266bef3aa6944551b06c488d86e895489b1dde3e5b7",
+        "koalabearVKeyDigest": "0x3510880a6bb8ae42705a4cd76f3aa69422a8d836122361ba12a913635de3e5b7",
+        "publicValuesSha256": "0x3d06ef57b637477ec80565873d251ad394a9fd1150162faa88199cb8a69d582a",
+        "publicValuesLen": 128,
+        "user": "0xdd99977013fb3dad660c668bf63ae69bda473acd",
+        "attestedAt": 1783686276,
+        "params": "",
+        "proveSeconds": 75
+      },
+      {
+        "instance": 4,
+        "program": "over18",
+        "onChainVKey": "0x005aa94ac711bc65d0755b3a94f3622a6e8c76e2cdd708c29869587f633343c5",
+        "koalabearVKeyDigest": "0x2d54a563446f19740eab67524f3622a67463b716375c230a30d2b0fe633343c5",
+        "publicValuesSha256": "0xdb99e4a7cac97ce97edd3ff619519d5dd751364db64d2b8211600fb6a36dcfeb",
+        "publicValuesLen": 128,
+        "user": "0x8dc958164986ddfef689f2b28580df4c43f3e112",
+        "attestedAt": 1783686216,
+        "params": "birthYear=1984",
+        "proveSeconds": 71.2
+      },
+      {
+        "instance": 5,
+        "program": "over18",
+        "onChainVKey": "0x005aa94ac711bc65d0755b3a94f3622a6e8c76e2cdd708c29869587f633343c5",
+        "koalabearVKeyDigest": "0x2d54a563446f19740eab67524f3622a67463b716375c230a30d2b0fe633343c5",
+        "publicValuesSha256": "0xb1621aa3e9235d10c15014b82b459c54bbe064dc44d56a8ac1c8fc47a08e2522",
+        "publicValuesLen": 128,
+        "user": "0xa2eddace2bae99b5aedfa7d7861fbdb1481c9b92",
+        "attestedAt": 1783686156,
+        "params": "birthYear=1985",
+        "proveSeconds": 73.5
+      },
+      {
+        "instance": 6,
+        "program": "over18",
+        "onChainVKey": "0x005aa94ac711bc65d0755b3a94f3622a6e8c76e2cdd708c29869587f633343c5",
+        "koalabearVKeyDigest": "0x2d54a563446f19740eab67524f3622a67463b716375c230a30d2b0fe633343c5",
+        "publicValuesSha256": "0x354f6149527bf6330bdc31f85fe9d3642b5e7cd519742a52e96413a6e7dde501",
+        "publicValuesLen": 128,
+        "user": "0x642a2a1924843ecb36cf49be4e9101919bab6302",
+        "attestedAt": 1783686096,
+        "params": "birthYear=1986",
+        "proveSeconds": 71.1
+      },
+      {
+        "instance": 7,
+        "program": "over18",
+        "onChainVKey": "0x005aa94ac711bc65d0755b3a94f3622a6e8c76e2cdd708c29869587f633343c5",
+        "koalabearVKeyDigest": "0x2d54a563446f19740eab67524f3622a67463b716375c230a30d2b0fe633343c5",
+        "publicValuesSha256": "0x4529dc017473150251f6ee1956d09db6044aad89a8ff20edfd893bcf8047a740",
+        "publicValuesLen": 128,
+        "user": "0x72bc2aaa6d0161eed22b7a4c119dcb984db537cb",
+        "attestedAt": 1783686036,
+        "params": "birthYear=1987",
+        "proveSeconds": 73.2
+      },
+      {
+        "instance": 8,
+        "program": "zkml-mnist",
+        "onChainVKey": "0x0061443ce273455d0afcdaf1103ea0a52b970d979896dc83d989e71ba7c4bceb",
+        "koalabearVKeyDigest": "0x30a21e711cd157425f9b5e2203ea0a525cb86cbc625b720f3313ce3727c4bceb",
+        "publicValuesSha256": "0x656aa1d63ce3ac2daef8ba4da197cf8a3b85183e187a0f4d7397bebf6ea81bf4",
+        "publicValuesLen": 128,
+        "user": "0xf9ba4a809b47b8e1f16332a70ac68310e5cb32bb",
+        "attestedAt": 1783685976,
+        "params": "image=/root/zkml-mnist-out/image.json (MNIST test digit)",
+        "proveSeconds": 205.1
+      },
+      {
+        "instance": 9,
+        "program": "zkml-mnist",
+        "onChainVKey": "0x0061443ce273455d0afcdaf1103ea0a52b970d979896dc83d989e71ba7c4bceb",
+        "koalabearVKeyDigest": "0x30a21e711cd157425f9b5e2203ea0a525cb86cbc625b720f3313ce3727c4bceb",
+        "publicValuesSha256": "0x9b8e59f35a82f6fde197d697b7d04020a8efd1813a9062d89014d70a79a863c1",
+        "publicValuesLen": 128,
+        "user": "0xd348676546bb251f6b8adae2c9298786e903385c",
+        "attestedAt": 1783685916,
+        "params": "image=/root/zkml-mnist-out/image.json (MNIST test digit)",
+        "proveSeconds": 200.2
+      }
+    ]
+  },
+  "recordTx": "0xd1fd4d60635fbafe8b269ea156a6bbc65e2b6ff8b886eb7910569a9c9344d978",
+  "recordBlock": 8930005,
+  "recordGasUsed": "393844",
+  "recordStatus": 1,
+  "recorded": {
+    "exists": true,
+    "count": "10",
+    "recognized": "10",
+    "at": "1783689286",
+    "submitter": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465"
+  },
+  "aggregationCountAfter": "2",
+  "tamperRejection": {
+    "tamperedProof": "Execution reverted",
+    "droppedChild": "Execution reverted"
+  },
+  "signer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "submittedAt": "2026-07-10T13:14:46.985Z"
+}

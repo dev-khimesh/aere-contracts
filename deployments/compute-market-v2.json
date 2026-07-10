@@ -1,0 +1,17 @@
+{
+  "chainId": 2800,
+  "contract": "AereComputeMarketV2",
+  "address": "0x33E3B06A7344f0B201fdD11B18bC244c84dbca32",
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "minStakeWei": "100000000000000000",
+  "minStakeAere": "0.1",
+  "supersedes": {
+    "contract": "AereComputeMarket",
+    "address": "0xf0c8178a5d9feb0f70C5f184e79edeEDaddcF350",
+    "note": "V1 kept live. V2 adds on-chain spec/result bytes (self-contained, verifiable), a distinct Disputed status (closes a re-submit griefing path), and a configurable stake floor."
+  },
+  "note": "DePIN compute coordination + settlement rail, native AERE. Rail is operational; real GPU/compute supply is adoption-gated like validator decentralisation.",
+  "deployTx": "0x1bef0c3968b290594d29c1f457308472e1edabc7525e5a76a7ac59e850ee7aa8",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "deployedAt": "2026-07-09T20:18:03.156Z"
+}

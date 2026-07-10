@@ -1,0 +1,11 @@
+{
+  "chainId": 2800,
+  "contract": "AereLatticeVerifier",
+  "address": "0x60c06E6A3CC201B46A16650be096C6E45424dfD9",
+  "scheme": "Lattice PQC verification core — negacyclic ring Z_q[x]/(x^n+1), q=12289, n=64 demo (Falcon uses 512/1024 via NTT)",
+  "note": "The math heart of Falcon/Dilithium verification on-chain (ring arithmetic + short-vector norm bound). NOT a spec-complete NIST Falcon-512 verifier — that needs SHAKE HashToPoint + compressed decoding + KAT validation.",
+  "liveVerifyValid": true,
+  "liveVerifyForgeRejected": true,
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "deployedAt": "2026-07-07T16:28:13.283Z"
+}

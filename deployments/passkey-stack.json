@@ -1,0 +1,14 @@
+{
+  "chainId": 2800,
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "deployedAt": "2026-05-31T21:09:01.804Z",
+  "block": 2155036,
+  "aerePasskeyAccountFactory": "0xfB0eF980667A79Fe1AB69c5f2d512118F1B30739",
+  "accountInitCodeHash": "0x027ece490009b752df5bfa9209143c2c7528d9f748e5f60df210afb9183f5506",
+  "sampleCounterfactual": "0x6E9192c2C07a171ab9eB835FFFEd47fc52E630F7",
+  "notes": {
+    "precompile": "RIP-7951 secp256r1 verifier at 0x100, Fusaka-activated at block 2,106,606.",
+    "gasPerVerify": "~3,450 gas per secp256r1 verification on the precompile.",
+    "relayerModel": "Anyone can submit a userOp on behalf of any passkey account by providing a valid WebAuthn assertion. The account verifies the signature itself — the relayer is untrusted."
+  }
+}

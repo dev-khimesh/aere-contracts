@@ -1,0 +1,22 @@
+{
+  "AereFeeMonetization": "0x6b62DC6cC974F779354c953F41b64a7aB994dd98",
+  "treasury": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "foundationContractsRegistered": 37,
+  "policy": {
+    "burnBps": 3750,
+    "treasuryBps": 500,
+    "devShareBps": 2000,
+    "validatorBps_residual": 3750
+  },
+  "bootstrapDistributor": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "chainId": 2800,
+  "deployedAt": "2026-05-31T17:25:57.260Z",
+  "nextSteps": [
+    "Deploy aere-fm-distributor Docker container on an off-chain host (next to coinbase-forwarder)",
+    "Distributor: parse recent blocks, attribute gas per top-level contract, lookup registered tokenIds, call distribute() per cycle",
+    "Add /developers.html capability box + developer-revenue.html page",
+    "External developers call fm.register(myContract, myWallet) to claim their fee stream"
+  ]
+}

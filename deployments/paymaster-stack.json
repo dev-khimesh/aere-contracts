@@ -1,0 +1,19 @@
+{
+  "AereEntryPoint": "0x19773ba45287A64B05d0BCBD59D1371BF51Bd5D2",
+  "AereOnboardingPaymaster": "0x4058E406475Dbed7056Aee0c808f293F05fEa879",
+  "AereTokenPaymaster": "0xEb6e2Eb24e597C85392DdCD68a1F9b654FffdcB2",
+  "AereStakeQuotaPaymaster": "0xD16C86D792444c2667A26dB62f01b90FC0DaB87b",
+  "AereAppPaymasterFactory": "0xEC22603E8712cBc5c31E53370D10f1a80CcB4DF0",
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "chainId": 2800,
+  "deployedAt": "2026-05-31T09:55:46.350Z",
+  "nextSteps": [
+    "Foundation funds OnboardingPaymaster: send AERE + call entryPoint.depositTo(onboardingPM)",
+    "Foundation enables tokens on TokenPaymaster: setToken(USDT, keccak256('USDT/USD'), 6, true)",
+    "Foundation adds AERE/USD feed to AereOracle so TokenPaymaster prices conversions correctly",
+    "Foundation pre-funds StakeQuotaPaymaster seed; route 5% block-reward to it via validator config (separate workstream)",
+    "A partner app calls factory.createPaymaster() to deploy its own AereAppPaymaster, funds it from the app's treasury, whitelists the app's contract addresses",
+    "Register AERE chain 2800 + this EntryPoint with Pimlico / Biconomy / ZeroDev bundlers"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "chainId": 2800,
+  "contract": "AerePQCVerifier",
+  "address": "0x1cE2949e8cE3f1A77b178aF767a4455c08ec6F82",
+  "scheme": "WOTS+ (Winternitz, n=32 keccak, w=16, len=67) — hash-based post-quantum OTS",
+  "note": "The chain natively verifies a post-quantum signature (quantum-resistant; security rests on keccak pre-image resistance, not ECDLP). One-time; XMSS/SPHINCS+ extend it to many-time.",
+  "liveVerifyValid": true,
+  "liveVerifyForgedRejected": true,
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "deployedAt": "2026-07-07T16:16:09.808Z"
+}

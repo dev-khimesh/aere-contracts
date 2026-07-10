@@ -1,0 +1,67 @@
+{
+  "network": "AERE mainnet",
+  "chainId": 2800,
+  "contract": "AereSlashingInsuranceV2",
+  "replaces": "0xAd0109A880444519DDbdbFDF3561C624787591bC",
+  "replacesReason": "finding #10 GRIEFING: cancelCoverage had no timelock guard, so a matured legitimate claim could be front-run and deleted indefinitely, permanently blocking the payout",
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T09:06:56.426Z",
+  "canonical": {
+    "address": "0x86430e5D743787cA0b074a7ec69AF84840E7485C",
+    "deployTx": "0x677d559c6c4db70a23785df634bc780c02f4650f75bb879469604740e955b212",
+    "deployBlock": 8899939,
+    "codeBytes": 3003,
+    "constructorInputs": {
+      "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+      "coverageBps": 5000,
+      "perEventCap": "50000000000000000000000",
+      "cooldownSeconds": 86400,
+      "claimDelay": 259200
+    },
+    "readVerification": {
+      "FOUNDATION": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+      "COVERAGE_BPS": "5000",
+      "PER_EVENT_CAP": "50000000000000000000000",
+      "COOLDOWN_SECONDS": "86400",
+      "CLAIM_DELAY": "259200",
+      "coverageFor(100e18)": "50000000000000000000"
+    },
+    "note": "Matches V1 (FOUNDATION = Foundation multisig, prod params). Not driven here — no Foundation key."
+  },
+  "logicIdentityProof": {
+    "method": "compare eth_getCode(canonical) vs eth_getCode(demo) at every byte where the compiled artifact deployedBytecode is non-zero (all executable logic); the only differing bytes fall in artifact-zero immutable slots",
+    "logicByteIdentical": true,
+    "immutableDiffBytes": 58,
+    "logicDiffBytes": 0,
+    "codeBytes": 3003
+  },
+  "demo": {
+    "address": "0xf56B6Cc37F9947128cE773276624ae12De0d3CAc",
+    "deployTx": "0x0318a3397d2be6a7e9217fd10c13a069cc71a988f06d05f236d939f62bd95f1a",
+    "deployBlock": 8900391,
+    "foundation": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+    "claimDelaySeconds": 90,
+    "cooldownSeconds": 0,
+    "fundTx": "0xaa87158171c1fba7a8f6f701a4acbd258d727e719d6e658b3280683a7dde850d",
+    "unMaturedClaim": {
+      "proposeTx": "0xac9b31ddbe547e62e8e2d8e2e79b291271b6051d69776093d2f07801b8cbd9b8",
+      "cancelTx": "0x71452760c1fcdcb15d0a1a4f3d24ca491c492352541f86654067f6623cf75dfa",
+      "executeAfterCancel_revert": "NoClaim() [selector 0x9b0e91e1]",
+      "note": "pre-maturity cancel STILL allowed (community veto preserved); after cancel the claim is gone so execute reverts NoClaim"
+    },
+    "maturedClaim": {
+      "proposeTx": "0x9c9c6a8454ff1713d70eb496922d0a332acf5c39cf308875c8e1a2d70420b2f4",
+      "payout": "5000000000000000",
+      "readyAt": 1783674415,
+      "cancelAfterMaturity_revert": "ClaimMatured(readyAt) [selector 0x77b48094] — decoded live on the 6s demo 0xaDb2066…8E38 as ClaimMatured(1783674228)",
+      "executeTx": "0x88382bc8ad77a39802228b59659cd55688f91e2d6edaad3d2e590d6fab036107",
+      "executeBlock": 8900576,
+      "note": "matured cancel BLOCKED (ClaimMatured); execute pays frozen payout to frozen delegator"
+    }
+  },
+  "residualRisk": "Cancel is intentionally kept PERMISSIONLESS during the pre-maturity window (headline safety property: a compromised Foundation key alone cannot pay itself because anyone can cancel during CLAIM_DELAY). Trade-off: a griefer can still cancel a legitimate claim DURING its window, forcing the Foundation to re-propose (cheap for Foundation, gas cost to griefer each time). V2 eliminates the PERMANENT block — a matured claim can no longer be cancelled, so any claim that clears one full window becomes and stays executable. Restricting cancel to Foundation/proposer would remove the community veto and was deliberately NOT done.",
+  "scopeNotes": [
+    "Holds NATIVE AERE only. NOT a token.",
+    "V1 (0xAd0109...91bC) stays on-chain (0 real usage, harmless). Do NOT use it — a matured payout is grief-cancellable there."
+  ]
+}

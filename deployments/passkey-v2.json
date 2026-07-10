@@ -1,0 +1,12 @@
+{
+  "chainId": 2800,
+  "deployedAt": "2026-05-31T21:50:22.482Z",
+  "block": 2159935,
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "aereEntryPointV2": "0x8D6f40598d552fF0Cb358b6012cF4227B86aF770",
+  "aerePasskeyAccountFactoryV2": "0x5FFa9a6487DA4641a1A1e7900ff2bD4525D34fdA",
+  "accountInitCodeHash": "0x59b39b488b9f367e46da3ce52f65052131e23535e414867d5b0450fa7e3c1dc1",
+  "sampleCounterfactual": "0x22238a35b857504359Cf2E318a7cf4A4E0bE26d5",
+  "legacy_v1_factory": "0xfB0eF980667A79Fe1AB69c5f2d512118F1B30739",
+  "notes": "V2 adds MultiOwnable, ERC-4337 validateUserOp, EIP-1271 isValidSignature, and direct executeWithPasskey path. V1 factory retained for legacy demo accounts."
+}

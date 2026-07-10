@@ -1,0 +1,99 @@
+{
+  "network": "AERE mainnet",
+  "chainId": 2800,
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T10:27:04.820Z",
+  "replaces": {
+    "AereRaaSFactory_v1": "0x8C1b0018ab8C4299a75621a4BdD3cF26971B26Cd",
+    "note": "V1 factory had 0 rollups; no live settlement instance existed. V1 stays on-chain, harmless."
+  },
+  "canonical": {
+    "AereRaaSFactoryV2": "0xB7F8c754AC3155197d76f01857172bBd5a5F39Ab",
+    "deployTx": "0xf96939538ade8357866f3fb0d5db38f58076dc20bbd1c38b683eddfc221308ea",
+    "deployBlock": 8909449,
+    "read": {
+      "BOND_TOKEN": "0x7e84d7d66d5da4cfE46Da67CDEeB05B323e1f5e8",
+      "SINK": "0x69581B86A48161b067Ff4E01544780625B231676",
+      "FOUNDATION": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+      "REGISTRATION_BOND": "1000000000000000000000",
+      "MIN_SINK_BPS": "1000",
+      "DEFAULT_CHALLENGE_WINDOW": "21600",
+      "DEFAULT_DEFENSE_GRACE": "3600",
+      "rollupCount": "0"
+    },
+    "identityVsArtifactMasked": {
+      "match": true,
+      "onchainBytes": 11850,
+      "artifactBytes": 11850,
+      "immRegions": 18
+    },
+    "template": "AereRollupSettlementV2 (contracts/raas/AereRollupSettlementV2.sol:AereRollupSettlementV2)",
+    "note": "Product factory. SINK=AereSink, FOUNDATION=Foundation multisig, prod params match V1 + DEFAULT_DEFENSE_GRACE=3600s. Deploys the fixed AereRollupSettlementV2 per rollup."
+  },
+  "identity": {
+    "canonicalFactoryEqualsDemoFactoryMasked": true,
+    "settlementInstanceEqualsArtifactMasked": {
+      "match": true,
+      "onchainBytes": 5928,
+      "artifactBytes": 5928,
+      "immRegions": 25
+    },
+    "method": "runtime bytecode compared after zeroing solc immutableReferences byte-ranges; proves identical logic across differing immutables"
+  },
+  "demo": {
+    "factory": "0x98dB536aDD17C281A41cb56a2fB580928e036e91",
+    "harnessToken": "0x447aD381321fE0F613dAF683C047974f26B040c0",
+    "harnessSink": "0x4D32d3D5cf6EFC92049326404bCe708F144404C4",
+    "note": "Deployer-owned. registrationBond=0, SINK=MockSinkSimple, debtToken=throwaway harness ERC20. Drives the fix demos only. NOT a product token.",
+    "F6": {
+      "rollupId": "0x22cbf07fd1884ed21ac9bce4b2e5b8198df7b553553a1e589a5924b45be21510",
+      "settlement": "0xfAa60BB00108d12A41ad6EABA0630FCA662d69f0",
+      "proposedAt": 1783679105,
+      "windowEnd": 1783679150,
+      "challengeTs": 1783679106,
+      "windowClosedBeforeDefense": true,
+      "defenseTs": 1783679152,
+      "proposeTx": "0x88e0497c21a8831f0dc17ba28848d6eb20fd2e6c37b71115b7cc4a5eea429113",
+      "challengeTx": "0x39c43e8ad69529a2ed636f1797dc1fb2e091ddaa4fb4fd4df5297479c7dd1ac0",
+      "defendTx": "0x568c6b4d93345a0f15341b81e4f9c505064de7dc676b01462372e8d8fb4f7f93",
+      "advanceTx": "0x66b08e0d060a7129dfba3881b0c88e99b44d1f63b5969e6d02e77ec345d456fc",
+      "rootSurvived": true,
+      "isEpochSettled1": true,
+      "bondSlashedToSinkDelta": "1000000000000000000",
+      "sinkLastFlush": "1000000000000000000",
+      "challengerNetBondLost": "1000000000000000000",
+      "latestFinalisedEpoch": "1",
+      "isFinalised1": true
+    },
+    "F7": {
+      "rollupId": "0x241f9c37a7094afb69cf3e308036fbf2abd98a14b14e2e5d4977c0387dc286e2",
+      "settlement": "0x2d31958a8EBce25d804e9b129eA7C1d6c04dE339",
+      "proposeTx": "0x79219817195f2564286db4eee7053287eb7dfb2e6c3b15aedd2122e07c72bbbe",
+      "challengeTx": "0x8d10f0777bc4af0238ebe2023bbce4166e98b9c4f8e0280f7ab849814791b245",
+      "expireRejectTx": "0x043548367988839a82ec67782e2279b0ce22da7ad5c6f3f50d668f6b51245315",
+      "frozenLatestFinalisedEpoch": "0",
+      "reProposeTx": "0x6ef571124b30add21cea0a07ec5fa2ef8adb57d0c1488259336fc897775676d6",
+      "propose2Tx": "0xcadcfe62298a9819f7c61f26d3e733bcfa419532d113cfb4beb3e21abe638538",
+      "advanceTx": "0xfb292764493f454d2068e8f4c8e4f13ed4ba514024c07ecb9d6fcda3c635f3a3",
+      "latestFinalisedEpoch": "2",
+      "isFinalised1": true,
+      "isFinalised2": true
+    }
+  },
+  "fixes": {
+    "F6": "last-block challenge grief: DEFENSE_GRACE lets the sequencer resolveChallenge after window-end; a defeated/false challenger's bond is SLASHED to AereSink (not refunded). resolveChallengeExpired only callable after the grace.",
+    "F7": "rejected-epoch finalisation freeze: proposeStateRoot may REPLACE a rejected epoch, healing the gap so advanceFinalisation resumes. One griefing challenge can no longer permanently freeze latestFinalisedEpoch.",
+    "isFinalisedAncestor": "isFinalised(epoch) is now ancestor-aware (epoch <= latestFinalisedEpoch, contiguous). A descendant of a rejected/unsettled epoch can never read as final. Local notion exposed as isEpochSettled().",
+    "settleRevenueResidual": "flushResidualToSink() re-pushes any FREE debt-token balance (stuck sink residual / failed slash) to the sink, never touching activeBondEscrow."
+  },
+  "residualRisk": [
+    "Phase-1 trust model unchanged: the sequencer still resolves challenges (Phase-2 will add an on-chain fraud proof). Slashed bonds route to AereSink (not the sequencer), so a sequencer gains nothing from dismissing an honest challenge.",
+    "F7 healing needs the sequencer to re-propose a rejected epoch; finalisation stays PAUSED (not frozen) until it does. A griefer cannot force a PERMANENT freeze.",
+    "isFinalised now needs advanceFinalisation() called up to the epoch (permissionless). Strictly safer than V1's local read; bridges should call it (or check isEpochSettled + ancestor) before releasing funds."
+  ],
+  "scopeNotes": [
+    "NO NEW PRODUCT TOKEN. The demo harness ERC20 (RSDEMO) is a throwaway test fixture.",
+    "AereRaaSFactory V1 (0x8C1b0018ab8C4299a75621a4BdD3cF26971B26Cd) stays on-chain (0 rollups, harmless). New rollups register through AereRaaSFactoryV2.",
+    "First deploy run left an unused demo settlement (window=12s) at demo factory rollup#1; ignore it. The F6/F7 demos above use the freshly-registered robust-window rollups."
+  ]
+}

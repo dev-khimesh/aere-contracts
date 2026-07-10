@@ -1,0 +1,14 @@
+{
+  "AereMiningDistributor": "0x0607ad23534ee251f359D960f7a6823C6b876b26",
+  "deployedAt": "2026-05-30T22:56:37.150Z",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "chainId": 2800,
+  "workflow": [
+    "1. Off-chain scheduler walks AereMiningSubscription subscribers, computes per-subscriber AERE payout, builds Merkle tree.",
+    "2. Foundation funds the distributor via plain transfer or fundEpoch() with native AERE.",
+    "3. Foundation calls postEpoch(root, totalAllocated, claimDeadline) — typical deadline = 60 days.",
+    "4. Each subscriber claims via claim(epochId, index, account, amount, proof).",
+    "5. After deadline, Foundation calls sweepUnclaimed(epochId) to recover residue."
+  ]
+}

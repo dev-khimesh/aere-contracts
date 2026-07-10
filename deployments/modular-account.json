@@ -1,0 +1,13 @@
+{
+  "chainId": 2800,
+  "deployedAt": "2026-07-10T12:53:58.097Z",
+  "block": 8927534,
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "aereEntryPointV2": "0x8D6f40598d552fF0Cb358b6012cF4227B86aF770",
+  "aereModularAccountFactory": "0xE3f45Ed4a81f982fF25ad172A72456a1833a440E",
+  "aereSessionKeyValidator": "0x6e03A3D7A4c90d6f8dD6F0BA1F6e8aB1F8990D26",
+  "aereSocialRecoveryModule": "0x077514DB2a85F239145537e8334CC99d42c9D812",
+  "aerePingCounter": "0x6191CC59961F2C652aE1879ff731aE1349986036",
+  "accountInitCodeHash": "0x50a965c6dfd43567e955b468ecdbd48e38e84bde5154542fc70a426cdaf10e5e",
+  "notes": "ERC-7579-style modular account stack. Routing: signature prefix byte 0x00 = root ECDSA fallback, 0x01 || validator(20) || payload = validator module. Module types: 1 validator, 2 executor. Recovery timelock 48h."
+}

@@ -1,0 +1,72 @@
+{
+  "chainId": 2800,
+  "contract": "AereDACommittee",
+  "roadmap": "validium-grade M-of-N data availability attestation committee; records an (rollupId, epoch) available only on >= M distinct member ECDSA signatures over (rollupId, epoch, dataCommitment)",
+  "address": "0xC2a0e6f38084A08CcA768C01af3bFB52C5e99A43",
+  "deployTx": "0x86af63f5829c1afceea882bc1c9293de0c13bb7e7801ffbff3dd068e062ab90d",
+  "deployBlock": 8882279,
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "admin": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "committee": {
+    "threshold": 2,
+    "memberCount": 3,
+    "members": [
+      "0x6570Eb71C9b34CaC6C169013A424073Db4502c1f",
+      "0xAE3C84AC8dC59fE05326d0f91Eb09Ef49a0154a3",
+      "0xf860AF30a906250d230408Ec9A2B1C7f6f32242C"
+    ],
+    "memberKeysNote": "Throwaway demo signer keys were generated off-repo and never committed; only the public addresses above are recorded.",
+    "note": "Demo keys generated in-memory. In production the committee is external, independent operators and admin is the Foundation multisig."
+  },
+  "demonstration": {
+    "rollupId": "0x88467c5839865c01349b9deeedf2d86a3569289fa10fa0114792ef1e4ec6496d",
+    "epoch": "1",
+    "dataCommitment": "0x99255c02f1b47fa0178c1c07b29c7ef2216a10cc6336817fb13dbfadfa1ee353",
+    "innerDigest": "0x795bbfd943b5136db1dfd0b02c6cffcc74274cff490bf2d2f3506dd711b679f0",
+    "signatures": [
+      "0x28436dfcf2158d660c0c7ae1d85ca4d384dc049f51313b707b29fa15ec62f0687e673b26a208d33fbac32e7b768948c2f00c3e87395a02809413edd2848c91e51b",
+      "0xd1017ee3050f31e524fb2050480ca8b55ae5c426a56eab1d6350f6c8ad2c80037f08f79151915f7f5b765effce87c048112bccac2cc7a466697c2e68589446b71c",
+      "0x41fa01612f2908e150d74a1b0775ca432e3a35be07f2c8bbc0416efacdcfcc4c1705afc804c7dbfcbe02f807189097ce7a91d57bd38d96580ce0e384bfd27ad31c"
+    ],
+    "accept": {
+      "attestTx": "0xb51e79e3a8e0ef09e682af859cd772ec69ec09d793a2a8169bfacaec4656038d",
+      "attestBlock": 8882281,
+      "attestGasUsed": "138823",
+      "isAvailable": true,
+      "signaturesCounted": "3"
+    },
+    "reject_Mminus1": {
+      "method": "eth_call staticCall of attest() with 1 signature (threshold is 2)",
+      "revert": "Execution reverted",
+      "decodedError": "ThresholdNotMet(1, 2)"
+    },
+    "acceptExactlyM": {
+      "epoch": "2",
+      "dataCommitment": "0xc26d5a8dbca12822921945b7a87db5f3d99d7457c24cea2886c45146c5650e86",
+      "signaturesSubmitted": 2,
+      "signatures": [
+        "0x72e31d11c3ca85123e149c19bbf0a20397ed0d93989f6e3ce0acab2cbeaa4eb521396eba8e365aca1d140ac626c4824c18bc1f4b452d8d25fa174efe75927f151c",
+        "0x4aee4bf83bf4740aaf0b025ec4b3c4c5d2f996fad6387cb61fbe9c57d7ad91690955167d4969715f0397366018b2f880f8371e5ec72b316dcfbfde0bd69a02f21c"
+      ],
+      "attestTx": "0x4dc824de0be569ff79c6294389166f258c39bf0720b31182a94798335043d62e",
+      "attestBlock": 8882390,
+      "attestGasUsed": "131353",
+      "isAvailable": true,
+      "signaturesCounted": "2"
+    }
+  },
+  "queuedFoundationAction": {
+    "why": "In production the registrar (admin) role should be the Foundation multisig, not the deployer. This calldata hands admin over; execute from the Foundation key.",
+    "to": "0xC2a0e6f38084A08CcA768C01af3bFB52C5e99A43",
+    "method": "transferAdmin(address)",
+    "arg": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+    "calldata": "0x75829def0000000000000000000000000243a4f47d44b40b65d33f20329de20d00c6f3c3"
+  },
+  "scopeNotes": [
+    "HONEST SCOPE: VALIDIUM-grade data availability. A TRUSTED committee attests that batch data is available off-chain. This is NOT trustless data availability sampling (DAS) and gives NO cryptographic proof the data actually exists. Availability is exactly as trustworthy as the committee is honest and live. It is as centralized as the committee.",
+    "NO admin backdoor to forge availability: the ONLY function that can set available==true is attest(), which strictly requires >= M distinct registered-member signatures (enforced by ascending-recovered-address ordering for distinctness). The admin role only manages membership/threshold (registrar duties) and can be permanently frozen via freeze().",
+    "Reuses the exact ECDSA-recover attestation pattern from the AERE RaaS contracts (keccak256 of the encoded tuple, EIP-191 personal-sign prefix, ecrecover against the member set).",
+    "Demo instance admin = deployer (0xbeB3...6465). Foundation registrar handover is queued as calldata (queuedFoundationAction), executed separately from the Foundation key."
+  ],
+  "deployedAt": "2026-07-10T06:32:52.648Z"
+}

@@ -1,0 +1,63 @@
+{
+  "chainId": 2800,
+  "roadmap": "#270 post-quantum-secured ERC-4337 smart account: owner is a NIST Falcon-512 public key; every authorization is verified by the LIVE on-chain AereFalcon512Verifier",
+  "factory": "0xd5315Ea7caa60d320c4f34b1bEd70dd9cc02CE58",
+  "factoryDeployTx": "0x861c91e992d7318ceabf3022c24c7e84d3367dc58d3fa98220f690f23a7f3bf9",
+  "factoryBlock": 8919341,
+  "accountInitCodeHash": "0x05dd938d3980ee22354b9635703e916187d0323259d2c9468954382245bb10ce",
+  "entryPoint": "0x8D6f40598d552fF0Cb358b6012cF4227B86aF770",
+  "falconVerifier": "0x4E8e9682329e646784fB3bd01430aA4bA54D8fFC",
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "sampleAccount": {
+    "address": "0xa42a5e7F72E46BadC11367650Ec34D676194326f",
+    "salt": 0,
+    "createTx": "0xa4e22b72881fb02489dd15df92eceae9768299c9a76d26b81c7329f88aabaac8",
+    "createBlock": 8919700,
+    "createGasUsed": "1493084",
+    "falconPubKey": "0x09ad4eb39abb6b030122a5082ea03d97d0a565d257f7be167b593ed4232b314d79382b2716acab88436f35165e44fb90eab37ed0de1bf9d48a16d1c7647d4d966f8195858ce7964af429c811ae0096066f390e03ee8b6c2a3b8ee70920561181f1cd8aa03e9e95dd498980b50225c822018345afb61b14e272cdf615f51ca8052a0c884fde9e55725c08c1178550ed21d8e95c6211c684a9bde8c57806f8f6d42d8737fa72f06fc80c2f207316390bbb21adb4d588ea5ca0adaee035c83a42f6c8b60d67465bb5ab6273d732997ad2a0db0bdf1a79c067e9da9455bca800b818d92f6a1da195aa7e407186d16b502364e277c95826dea3d02f965e25668d44ea91bfc11575e4b615f71620177642673a4ca7bbb499c37990be6b6ef6f46bcd1275b83fe71828a3819d32f948848b5d6806ab08a3e06ff59fe14c57e14824fde5cc965a1a9ac3c88a671c87f26737f7d78abd04c682af598925f56e93102a647491aab32cea70860e4b71671a0c34d0638548c866aad452882e44aeb0a0660aa3edcb57c131367d5b9bb8e01ec3a1cbc95d5c60821e4400af8aac37ef44aa216a9d72bf69fbaceabb49425cee4ac0ae63ab22032356e05b6643cd9fb4c26be858f752444f836884148fbdcbd953e2a87955fb839be74a5c0418310e2e5da93d98a0a3e3e7394e59c006c9295ac5c57994e2240cde2bf921ef3e1eedabf4f4e50c29057cc83b6a340daac3f29deb6a0e7d295539ef81844cff814d030bac350fd33497f0a78e6151fcd4206032d5d8d2428eba15cab388a4a2b150a7d116db9636002929ca2c46adb43884aa2f4697ee37b24554df8dd58d815050f97fc0db6890915f0ff8c055a1d0a790f40709cb044d0acdd711d066e04144eab8c5c0bf3452300673951369fa9f96026bef4cec74b474041ba4f58490ac985843e9b27111959a27a1009b7619bd9f846347d3cff80549db56b95be0aab1f0245fe07f92f4b4b4be13acb07602bbf8c7bb3d79a638fe0fa910e5b81670e25f3fbd5aa696917b0d55ad949f2b90b79cf27512c2f55071a2345ca2e0bccca1408686109abc43d8b687b0a4d46378fbd57a89de48588d11a033bd9d7b1614df11d9a909962b5c1b1a5be9c6a16127d9c823bd5dc119e1f3cad7af4a292ab9509ec746a0213884ffca8950806605d680261481fed9679df291526afab6552f4cc86661fde78377a017f07213714ac0eda9131cfc9a620f906328856b9a3a6624a947088a2aa84e4442",
+    "falconPubKeyBytes": 897,
+    "falconPubKeyKeccak256": "0xc531b9da863146c47b11f45b9b65f9bc0208e7077d1d5e94fd3649ee3d6ce637",
+    "signerProvenance": {
+      "binary": "/root/falcon/x/falcon-round3/Reference_Implementation/falcon512/falcon512int/sign_tool",
+      "source": "NIST Falcon round-3 Reference_Implementation/falcon512int (crypto_sign_keypair / crypto_sign / crypto_sign_open)",
+      "entropy": "/dev/urandom (real system entropy; NOT the deterministic KAT DRBG)",
+      "selfVerify": "each signature self-checked with crypto_sign_open (OPEN_RC=0) and message-match (MSG_MATCH=1) before use"
+    }
+  },
+  "eip1271": {
+    "hash": "0xe77fd1f2b7f7cc0927485ebe0b894bc3a7fa7b528d825fab89eff19ee41f583f",
+    "falconMessage": "abi.encodePacked(hash) == the raw 32 bytes of hash",
+    "signatureEnvelope": "abi.encode(bytes nonce, bytes compSig)",
+    "nonce": "0x4a72fefa3af6c4122666a80aea0c693341eee0c7c41d8f348a55d322c11a975f161126036f4d7270",
+    "compSig": "0x9068b109733d2f437e09dda3a390ce98a48f44b2c7356df50e4a76c6713846da8297baccc7f38390d5af4dcfbbe742777b766b4b74f69e7a04631947b5b0abb6b3d9a3df2e72b746cfcdc3c18acdcd3b6c225c4569d8b1d5ff29aee98695d48903ae41737e598e82032ca11fb36c47b24be8b7297404137f8b690a0b8514427969dd4b0c5223c49af043e0b4197c67c3e7763ffb37366097c2a7568c1b733374692bcdb8eecb5a5a6cf19eaef3339208c4b563d5f564ed3aa4944e2975157fefcb774d663fa2f8e9e13bdb1b706ba53186b636a0a282bafaea454e40ea1f8bee4fa4c5250a4bcb28a0d2fcaf467c92a1affe367588487acfa50f96b4682647ba3f7328e8c11118e1cf635458b34b0af1f47b59d32c93703095fe9d923341ad317d331b0670f0d3aa7d33e0b4722651ba47f36262d81e46e6210a6be4c91ff516869a2c216cf4418ce4c6b15ba8ca709a7e94328c66d1f592099911c8b94a7a3aa9faa91396e30b136f3d600c19878ca5e8b35ca969696868da293e7b4ac0ccc67db5ac14fcd7647610d70e67b1c4785cdd058a9180693c9f6431be4459dc13f5a6955d638939886e2e8ce4425bc3a4e70de2626a1977fc9d1fdbc230ff6c4ffa83b9c1dc122f6293fd830ed0d6b34e57068cd452d47c94ee56cbe2ecba7415803fd19cb64ffd0c8871fc58c79a868e7f6f4fa27a7fe92c719c9867206a57c988d8d9ec8c3291a38cb0ed8eb6927ff4be3caf239af5126dc6f0aa7e23328fde3f73c16222ff1b14765541895d922e766d6a91c23ab257c5d1cdb8bd5c5aed8ed761a43766af8ad4c2691884a92b8d5073b94b9f549466f150863ecca150f33c08b399",
+    "liveVerifierAccept": true,
+    "accountIsValidSignature": "0x1626ba7e",
+    "magicValue": "0x1626ba7e",
+    "liveVerifierRejectTampered": true,
+    "accountRejectTampered": "0x00000000",
+    "reVerify": "AereFalcon512Verifier(0x4E8e...D8fFC).verify(falconPubKey, hash, nonce, compSig) == true; account.isValidSignature(hash, abi.encode(nonce,compSig)) == 0x1626ba7e"
+  },
+  "userOp": {
+    "userOpHash": "0x26d43fb088ffe9b20f11524dee39ac99e5cebad1f2db6ec57b1532b062093a92",
+    "validateUserOp_ethCall": "0",
+    "nonce": "0x9545329cf9720309f2b3f0fcf9b1fee053c72352be86a18012a66ee36317152f6eba7bb59a46a530",
+    "compSig": "0x07f4d3e60dd36df7c324f404d188bd270a0ae6ea2608f46643293f0e4e562779d1dbf4526c3a8909cecd0b1344fa4d6bfb6c86670ef4d278694aae9c226cc4714dba7afad20a4643e087b1680213a8318844aaab918c32107339884dafdd4c1bc9f8bbdf3cec7329fa4091bdd56b0cc5498b2f317e59afd83b77678f8c4cd6c8845d33eeb809d52364ad76e2fea817a0ce1f483c562db08c1876fad1e3d727e4c95e3426d7534c6df2b701247abb3bbdc18971d04404c76bd27a15da592ede46cd1245a670af06d20d23c2b631d96b7e903d09659acf76f55865b6dcf30d42b5966b879ec6eae754dfdd2105adb29f8425a5d9f56f74d601375a62d9e8ce67fe9694fd54b7245be9b0748cd0e3f49388e6c60ffcd1d359cba1b9cd411fb6455f98ce08f4dadd8866892438976dbc0737206a1679273a1a4cc50191fdd194a631019cea569e2e00e2731f37db57106e49d62e68b24d995a439ef91aa332bc642c7c98da6b0b8010966356909cbfc7bf209221e537a93766f6be0735d822bd1b3c1950daeff0cbc4409fe68c533faa6f9f4d848b54ebe63050eec8460f3b890b497a98cf7c6dbf9a237e1a9ad59484b3ead57b6b48ac52a2c5ce976c53518c81ac551a646914863887be6b0d7e34836b7624f594ceef1d38fbf25f68adcddf791ea88bc591e690d15f7ee79e7ada722611dd431bbd5a93b414aa6eefd7f8c74a81dacaead4fcb66e2ad566d857b64f6e5d69ea6782bbbaedf915390f6ff1a4f961ca1a8b23c53869ab451e2510431cb6ebb5ef91fba499949100a0c03466f251016c44b10d2ab729dbe7e4d22b0c36ec9ddcb9ed0f6d413354c982516121c93572abc84ae0",
+    "estimateGas": "10641716",
+    "eip7825Cap": "16777216",
+    "fitUnderCap": true,
+    "handleOpsTx": "0xd2e38baf905c744b1090383300309ed0f3af6b08ed8053d5d66b01946504e091",
+    "handleOpsBlock": 8919705,
+    "handleOpsGasUsed": "10278313",
+    "handleOpsSuccess": true,
+    "handleOpsError": null,
+    "executeMovedValueWei": "100000000000000",
+    "note": "A full ERC-4337 userOp authorized ONLY by a real Falcon-512 signature was executed end-to-end through handleOps under the EIP-7825 2^24 per-tx cap."
+  },
+  "scopeNotes": [
+    "The account is controlled ONLY by a NIST Falcon-512 (post-quantum lattice) key — there is no classical ECDSA fallback. Every authorization (validateUserOp and EIP-1271 isValidSignature) is decided by the LIVE, spec-complete on-chain AereFalcon512Verifier (0x4E8e...D8fFC): SHAKE256 HashToPoint, 14-bit pubkey decode, comp_decode, negacyclic NTT multiply mod q=12289, centering and l2-norm bound. No trusted prover.",
+    "HONEST SCOPE: Falcon-512 (NIST security level 1), not Falcon-1024. A single PQC auth costs ~10.5M gas because SHAKE256/keccak-f is executed in EVM; it is heavy but UNDER the L1 EIP-7825 2^24 (16,777,216) per-tx cap, so it runs as an ordinary transaction. A native SHAKE/keccak precompile would cut this sharply (tracked as a separate roadmap item).",
+    "isValidSignature is a view, so any integrator can verify a post-quantum signature for free via eth_call; the demonstration values above are re-verifiable directly against the live AereFalcon512Verifier by RPC.",
+    "No owner, no admin, no upgrade beyond the one-shot factory initializer. The account address is a deterministic CREATE2 function of (falconPubKey, salt)."
+  ],
+  "deployedAt": "2026-07-10T11:48:02.551Z"
+}

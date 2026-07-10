@@ -1,0 +1,19 @@
+{
+  "AerePyth": "0xb7F3354C1E0C5ef89D8b1072a3CEa7FFEf2FfE3F",
+  "AereOracleAdapter": "0xb28A23dc177794DEC2Cacd2738fCc6c5C1Fc4Fe6",
+  "legacyOracle": "0xf0A13823A4bFa86358Fe30aaf1f44A36AcbCf399",
+  "bootstrapPublisher": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "threshold": 1,
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "chainId": 2800,
+  "deployedAt": "2026-05-31T14:37:44.385Z",
+  "nextSteps": [
+    "Foundation adds additional publishers and raises threshold (recommended: 2-of-3 or 3-of-5)",
+    "Existing oracle-reporter container updated to push to AerePyth.updatePriceFeeds()",
+    "Open PR to pyth-network/pyth-crosschain to register AERE chain 2800",
+    "Once canonical Pyth Network onboards AERE, Foundation calls AereOracleAdapter.setPyth(canonicalPyth)",
+    "Foundation registers Pyth feed IDs via AereOracleAdapter.registerPythFeed(symbol, pythFeedId)",
+    "dApps switch from AereOracle direct to AereOracleAdapter — same interface, better source"
+  ]
+}

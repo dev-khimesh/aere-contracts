@@ -1,0 +1,51 @@
+{
+  "chainId": 2800,
+  "contract": "AereXmssVerifier",
+  "roadmap": "#60 on-chain RFC 8391 XMSS-SHA2_10_256 many-time hash-based signature verification (WOTS+ leaf + h=10 Merkle authentication path to the long-term public root), the honest many-time extension of the live WOTS+ one-time AerePQCVerifier",
+  "scheme": "XMSS-SHA2_10_256 (RFC 8391 OID 0x00000001): n=32, w=16, h=10, SHA-256, padding_len=32",
+  "address": "0x77b14E264D0bb08d304d4e0E527F0fCdFc88B112",
+  "deployTx": "0x0431f200b3d6a22686cb62912fadbae51f4a526b3832c2fbc1bb3289e4647681",
+  "deployBlock": 8885677,
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "katSource": {
+    "repo": "github.com/XMSS/xmss-reference",
+    "commit": "171ccbd26f098542a67eb5d2b128281c80bd71a6",
+    "program": "test/vectors.c vectors_xmss(oid=1, mt=0) — deterministic: seed[i]=i for i in 0..3n-1, idx set to 2^(h-1)=512, message = single byte 0x25 (37)",
+    "referenceKnownAnswer": {
+      "note": "the unmodified reference test/vectors program prints shake128(.,10) hashes; the raw bytes used here reproduce them exactly",
+      "kat_pk_hash_shake128_10": "7de72d192121f414d4bb",
+      "kat_sm_hash_shake128_10": "8b6cb278d50a3694ca38"
+    },
+    "referenceSelfVerify": "xmss_core_sign_open(sm, pk) returns 0 (reference C accepts) and recovers message byte 37",
+    "independentCrossCheck": "from-scratch Python and JS (ethers) reimplementations of the RFC 8391 verify path recompute the identical root (see test/xmssVerifier.test.js)"
+  },
+  "vector": {
+    "pubRoot": "0x9d898033e37af48e6a116f8b15651cc26773467007ad19375d38c23c690c3483",
+    "pubSeed": "0x404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+    "idx": 512,
+    "R": "0x8ff0300be485dea7e5ae2c56080302febc91b41318c504f895baab0b068968f2",
+    "message": "0x25",
+    "wotsSigLen": 67,
+    "authPathLen": 10
+  },
+  "demonstration": {
+    "verify_ACCEPT_officialKAT": true,
+    "verify_REJECT_tamperedWots": false,
+    "verify_REJECT_tamperedAuth": false,
+    "verifyAndRecordTx": "0x7f97071e8683a0d123422593e9c16aecde10cfd9a0f5285616cfe924e167462a",
+    "verifyAndRecordBlock": 8885679,
+    "verifyAndRecordGasUsed": "1561963",
+    "estimateGas": "1575527",
+    "eip7825Cap": "16777216",
+    "underCap": true,
+    "lastResult": true,
+    "verifyCount": "1"
+  },
+  "scopeNotes": [
+    "Real hash-based post-quantum verification executed on chain: WOTS+ one-time leaf verification (67 keccak-free SHA-256 hash chains with per-address PRF keys and bitmasks) + L-tree compression + a height-10 Merkle authentication path to the long-term XMSS public root, all per RFC 8391 with the SHA-256 toolbox (F/H/H_msg/PRF, padding_len=n=32). Security rests on SHA-256 pre-image/collision resistance, not on the ECDLP that Shor's algorithm breaks.",
+    "verify() is a pure view; verification is demonstrated for free via eth_call (accept the official KAT, reject a tampered OTS signature or a tampered authentication path). verifyAndRecord() additionally records the result on-chain and lands under the Fusaka EIP-7825 2^24 (16,777,216) per-tx gas cap (see demonstration.verifyAndRecordGasUsed / underCap).",
+    "HONEST SCOPE: XMSS is a STATEFUL many-time scheme. This contract verifies a signature against a given (root, SEED); it does NOT enforce the signer's one-time-per-leaf state. Signing security requires the off-chain signer to never reuse a leaf index (idx). Reusing an index breaks WOTS+, not this verifier. No owner/admin/upgrade.",
+    "Validated against the OFFICIAL reference deterministic vector only (no self-made vectors): the fed bytes reproduce the reference test/vectors shake128 known answers and the reference xmss_core_sign_open accepts them; independently cross-checked by from-scratch Python and JS oracles."
+  ],
+  "deployedAt": "2026-07-10T07:01:29.568Z"
+}

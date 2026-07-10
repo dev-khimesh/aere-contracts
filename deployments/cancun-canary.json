@@ -1,0 +1,38 @@
+{
+  "chainId": 2800,
+  "contract": "AereCancunCanary",
+  "purpose": "Cancun EVM canary: TSTORE/TLOAD (EIP-1153), MCOPY (EIP-5656), PUSH0 (EIP-3855), BLOBHASH/BLOBBASEFEE (EIP-4844/7516) proven live with real transactions",
+  "compiler": {
+    "solc": "0.8.24",
+    "evmVersion": "cancun",
+    "via": "per-file hardhat override, repo global stays 0.8.23"
+  },
+  "address": "0x8DbFC002bB23124cBeCd7B4916c179D2AFd65498",
+  "deployTx": "0x4d76ea8edb1c445efe265e5cce2a64d76c372260e303ed2759b9764254ba9b41",
+  "block": 8925653,
+  "codeBytes": 1541,
+  "push0OpcodeCount": 43,
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T12:38:10.280Z",
+  "proofTxs": {
+    "tx1 transientWriteAndRead(0xA3E3) same-tx TSTORE+TLOAD": "0x3eeb35410072d9c8f9d6314f407bd555e633b1fdb6a137eb95cca9f9fa6ca68b",
+    "tx2 transientReadOnly() separate tx, observed 0 (auto-reset)": "0x6966301bdf657f82f1465a60388f19e67e58803235cdafac45a2e595a8424b32",
+    "tx3 guardedEnter(true) transient lock blocked inner reentry": "0xd41e678cce7fbec3863fc8860140ea8fd4d84d4857f8a999702f2d75a842374a",
+    "tx4 mcopyCheck(777B) keccak round-trip ok": "0xa6e0c47ec399d6d1de1e0e748db15e2223a47e1e618d707bd503206b10b1b8c9",
+    "tx5 blobProbe() blobhash(0)=0x0": "0xfba53a9c2a97a1c17ff3207c44f83f758aae52dc0905374046cdb6743a9422b7"
+  },
+  "observed": {
+    "deploySelfTest": true,
+    "transientCrossTxObserved": "0",
+    "reentrancyInnerCallReverted": true,
+    "mcopyOk": true,
+    "blobHash0": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "blobBaseFee": "1"
+  },
+  "notes": [
+    "blobhash(0) == 0x0 is the EXPECTED value on AERE: QBFT L1, no blob (type-3) transactions are accepted, so no blob versioned hashes ever exist in a tx context.",
+    "blobbasefee is the node-reported Cancun blob fee market value (protocol minimum 1 wei); recorded, not asserted.",
+    "PUSH0 verification: opcode-walk (skips PUSH1..PUSH32 immediates, stops at first INVALID) so counted 0x5f bytes are genuine opcodes, plus the canonical 5f80fd (PUSH0 DUP1 REVERT) solc stub.",
+    "Every successful call to this contract executes PUSH0 live, since the runtime is full of PUSH0 (solc 0.8.24 cancun target)."
+  ]
+}

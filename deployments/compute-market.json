@@ -1,0 +1,9 @@
+{
+  "chainId": 2800,
+  "contract": "AereComputeMarket",
+  "address": "0xf0c8178a5d9feb0f70C5f184e79edeEDaddcF350",
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "note": "DePIN compute coordination layer — native-AERE stake/escrow, off-chain compute + on-chain settlement/disputes. Real GPU supply needs hardware providers.",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "deployedAt": "2026-07-07T16:04:49.246Z"
+}

@@ -1,0 +1,22 @@
+{
+  "chainId": 2800,
+  "contract": "AereBlockSTMRegistry",
+  "roadmap": "#33 parallel-EVM Block-STM opt-in r/w hint registry (advisory metadata)",
+  "address": "0x98E2C3e615841919d173D8FF642514c5902E8A28",
+  "deployTx": "0x5646445f5a6c8a3d9d06db7a6becd95f6227608b64291319fd19d7d928beee72",
+  "block": 8877969,
+  "codeBytes": 1753,
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T05:56:33.648Z",
+  "readVerification": {
+    "hintsFor(unpublished).publisher": "0x0000000000000000000000000000000000000000",
+    "hintsFor(unpublished).hints.length": 0,
+    "hintsFor(unpublished).publishedAt": "0",
+    "publisherOf(unpublished)": "0x0000000000000000000000000000000000000000"
+  },
+  "scopeNotes": [
+    "Advisory only. Publishing hints cannot change execution semantics; the scheduler re-validates the actual r/w set. No admin, no Foundation gate.",
+    "First publisher for a (target,selector) must be the target itself or its Ownable owner; only that publisher can update or clear.",
+    "L1 (Besu) executes sequentially today; this is metadata for the eventual Block-STM fork. The concrete parallel executor lives in the rollup layer."
+  ]
+}

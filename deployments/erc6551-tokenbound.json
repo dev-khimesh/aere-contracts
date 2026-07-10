@@ -1,0 +1,33 @@
+{
+  "chainId": 2800,
+  "roadmap": "#12 canonical ERC-6551 token-bound accounts (account/registry primitives, NOT a token)",
+  "registry": "0x7fFdA0AcDeB919938dB91dbEa779D841c833EF68",
+  "registryDeployTx": "0x4a399465020f1e238c340ad8d639b29fafec574bb534308730066e3cf06582c2",
+  "accountImplementation": "0xBc5e24180f3F75DC6b1965E4aaD3D4F184b6F9E2",
+  "accountImplementationDeployTx": "0x6f9f68ba78be831b37e8a1477fcb17f7d30dbd0598f8eb316fd1bc9c63e50ba7",
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T06:15:30.437Z",
+  "demoBinding": {
+    "nft": "0x3f9A9D9CAB005327869396C69bE226ef98039f1c",
+    "boundTokenId": "1",
+    "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "boundAccount": "0x82D24cC4E09CaBfD9B00233438B8B6321CBC13Dd",
+    "createAccountTx": "0x89809154fad220560c9ee957ff7565c117afede4245dca417f3198d6d882bb02",
+    "reads": {
+      "token().chainId": "2800",
+      "token().tokenContract": "0x3f9A9D9CAB005327869396C69bE226ef98039f1c",
+      "token().tokenId": "1",
+      "owner()": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+      "state()": "0",
+      "supportsInterface(IERC6551Account 0x6faff5f1)": true,
+      "supportsInterface(IERC6551Executable 0x51945447)": true,
+      "supportsInterface(IERC1271 0x1626ba7e)": true
+    }
+  },
+  "scopeNotes": [
+    "ERC6551Registry is the verbatim canonical reference registry: a fixed reference contract with no owner/admin and no token semantics. It only CREATE2-deploys ERC-1167 account proxies at a deterministic address per (impl, salt, chainId, tokenContract, tokenId).",
+    "AereTokenBoundAccount is a smart ACCOUNT (wallet) whose sole controller is ownerOf(tokenId) on the bound ERC-721. It holds native AERE + assets, signs via EIP-1271, executes CALLs (execute), and supports the ERC-4337 path via AereEntryPointV2. It mints nothing and has no supply.",
+    "Neither contract is a fungible, currency, or governance token. No new token was introduced.",
+    "The demo binding uses a live, permissionlessly-minted AereNFT so owner() reads a real holder on-chain."
+  ]
+}

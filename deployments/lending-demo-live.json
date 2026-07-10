@@ -1,0 +1,17 @@
+{
+  "chainId": 2800,
+  "note": "RWA lending ENGINE live + proven end-to-end with existing sAERE/WAERE (no new token). Real RWA markets pending bridged tokens.",
+  "AereLendingOracle": "0xc0f18A567067F1B84BDf75eDEbFaDdCBb70A4C49",
+  "AereLendingMarket_sAERE_WAERE": "0x2C2d39dB711C0A33De04Dc74b1E22f4760FD4bb0",
+  "collateral": "sAERE 0xA2125bE9C6fd4196D9F94757Df18B3a2A5e650b0",
+  "debt": "WAERE 0x7e84d7d66d5da4cfE46Da67CDEeB05B323e1f5e8",
+  "owner": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "proofTxs": {
+    "supply": "0x287bf0931aa8cc4dcf046fa508bd23806fb282aae1f07b918984b92380a38f0f",
+    "depositCollateral": "0xacc274ad5709ed1b2ed004eca684b2bc9d30cb23a081a3237747dab509746cf3",
+    "borrow": "0xf06198bae268ca02fb3165305ce0bcf36444039286caf9038885342dd0ed0e51",
+    "repay": "0x3c9814ff95f62ae09b1a9d931a8c6ec0bef5cf143943bdd49a476c5dbffabd6b"
+  },
+  "debtDuringLoop": "0.4",
+  "deployedAt": "2026-07-07T11:21:26.118Z"
+}

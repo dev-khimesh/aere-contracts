@@ -1,0 +1,74 @@
+{
+  "chainId": 2800,
+  "network": "AERE Network mainnet",
+  "rpc": "https://rpc.aere.network",
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T00:00:00.000Z",
+  "constructorInputs": {
+    "WAERE": "0x7e84d7d66d5da4cfE46Da67CDEeB05B323e1f5e8",
+    "AereSink": "0x69581B86A48161b067Ff4E01544780625B231676",
+    "Foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+    "slashingOracles": ["0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3"],
+    "reputationAttestors": ["0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3"]
+  },
+  "contracts": {
+    "AereAgentBond": {
+      "address": "0x32E0015F622a8719d1C380A87CE1a09bcd0cB86A",
+      "deployTx": "0xd5e5d2ebce01a7f96719d18d27646899d96840f507697d5ab3f1da81ee7bad7d",
+      "block": 8873795,
+      "status": 1,
+      "codeBytes": 3987,
+      "readVerification": {
+        "AERE": "0x7e84d7d66d5da4cfE46Da67CDEeB05B323e1f5e8",
+        "SINK": "0x69581B86A48161b067Ff4E01544780625B231676",
+        "WITHDRAWAL_COOLDOWN": "604800",
+        "MAX_SLASH_BPS_PER_CALL": "2500",
+        "oracles": ["0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3"],
+        "isOracle_Foundation": true,
+        "totalSlashedToSink": "0"
+      }
+    },
+    "AereAIReputation": {
+      "address": "0x781ef746c08760aa854cDa4621d54db6734bfeBF",
+      "deployTx": "0x4ce11ca7b5135edaf565463290c953f72716178c8766cec75c2a8e74fddd90e5",
+      "block": 8873796,
+      "status": 1,
+      "codeBytes": 2332,
+      "readVerification": {
+        "BOND": "0x32E0015F622a8719d1C380A87CE1a09bcd0cB86A",
+        "MAX_SCORE": "10000",
+        "attestors": ["0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3"],
+        "isAttestor_Foundation": true,
+        "scoreOf_Foundation_zeroHash": "0"
+      }
+    },
+    "AereAgentMemoryVault": {
+      "address": "0x309b56BDf0E3F6C10783eB76c0C02127F933D641",
+      "deployTx": "0xf436a35e66333b89e5374c13f2faa0decc237379cf4290d1d42f6a342619b66b",
+      "block": 8873797,
+      "status": 1,
+      "codeBytes": 2569,
+      "readVerification": {
+        "canReadNow_zero": false,
+        "nextVersion_zero": "0"
+      }
+    },
+    "AereInferNet": {
+      "address": "0xba76891DB84B9755613dE3A1c7F3902BB6bbf856",
+      "deployTx": "0x8492f9c181ef8f6c69d7037ed0231c869af5e1eb9a29be0172a11c3982fb612c",
+      "block": 8873798,
+      "status": 1,
+      "codeBytes": 3256,
+      "readVerification": {
+        "modelExists_false": false,
+        "modelEpochCount_zero": "0"
+      }
+    }
+  },
+  "scopeNotes": [
+    "Additive registries, no new token. AereAgentBond routes existing WAERE; slashed WAERE is flushed to AereSink (burn + buyback + staker-yield).",
+    "Slashing oracle (AereAgentBond) and reputation attestor (AereAIReputation) are set IMMUTABLY to the Foundation multisig 0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3 (Phase-1 design). The hot deployer key has NO slash or attest authority. Adding oracles/attestors later requires a redeploy by design.",
+    "These contracts are NOT wired into the already-live AERE402Facilitator (0xbA6e6700D629a5E3C885778a42885a944CA84E56). Wiring bond-gating into the facilitator would require redeploying the immutable facilitator, which was deliberately NOT done. They are standalone consumable primitives.",
+    "AereAgentMemoryVault and AereInferNet are fully permissionless, no admin, no Foundation dependency. Users/providers self-register."
+  ]
+}

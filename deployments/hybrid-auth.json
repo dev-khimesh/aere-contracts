@@ -1,0 +1,63 @@
+{
+  "chainId": 2800,
+  "contract": "AereHybridAuth",
+  "roadmap": "#59 hybrid classical (secp256k1 ECDSA) + post-quantum (NIST Falcon-512) authorization; authorizes iff BOTH legs verify over the same 32-byte message hash",
+  "address": "0xc20390C9656ECe1AE37603c84E395bC898b3FAA1",
+  "deployTx": "0x1c7f5973f5ab69156da1f091150da7337433dec179be3c5f3eb24b2c8914cda0",
+  "deployBlock": 8882251,
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "falconVerifier": "0x4E8e9682329e646784fB3bd01430aA4bA54D8fFC",
+  "identity": {
+    "identityId": "0x56b1e1db716d96e555a91d26be0326ec5a9fd642f69bf4234bb3887daf03f8ba",
+    "ecdsaSigner": "0xb146Dc683b460A4Ed33DB0B73557D8F68F955A04",
+    "falconPubKeyBytes": 897,
+    "falconPubKey": "0x098ab9d8d75062d63a68bb60c26bd780108442d35d1244a8a311a2e3109bdc3700b05e9174ae25d95116bc4fda95e2619c9b3c054cc4eb05431fe678bb36956a78a9c6b537a3ff062539684f83ae93f0119b0b40bc946d3283139500aea556d9af2e4e1b3dacd1ea6384bfad7ae4996eb64b9da46afd5ed45c7d7914bc9c8801d57238f58e4f41d4fbc90346fb131215d2c2c5cd8bdcc09b0102a0a96c86b579819c16fd6f68a2d4dbb2b43f5ad390675a72e7a3e820730df1cfb62ca96e8ab159abb18b658a460b81535d44a2a854e3172df7b3065837d5480f278270d9a9049c811c521986114827d252a794e7292cad42baaba6db12fa47b3b5ae7e0b2631a1e95f1aa5edf241c7d6d74dfe1b4148810ba065dab5be45870f642ed295ce26a2f07935252df13f0193f2dc50c0b5ee8615b2d7f29425ffd103a02fac5466b9a063faa3e817a95aa3d0346c2ee421dc5198166931e8e36b715e7236b12bddaf26e7c2d6a4608a62a8c180251350b85e756aa0a56606b2496d9fa53d0002d187563d2675d61b336956b2f2a5f2bdcd925dbceef366c4fd90f832785d2be322b8eb5544cc7132d95da5dac8a72d8ea9914699c43b6574d965a84db6b9d4824ec19a5cc87aa983a0310692ac3b34a8aa6770eeb1d6e123b2e0cd9074cd1e4bd8fb48fdc0864a6adbd0ae4ac574345779d82e31bbed4b938fc71f8550ebd74551071d14b7c06ae340461660b5a2d08b16b0e7d8fb2afb56d8cc8494694f294cc5497ed7629a1564244b4a2d3a52b3316f216234217450b681a43ca4a6d5841e32adf80e0a04601452683c827e9f169c989cd247913dba09659036a58e2e711b9b7f53c70a28b43517abb4adb5d4e0fde5d30af468e8135a32291833c2ce87cc00c08556500f78a77edd4509c3e6bd0a62a400412d25e9fe7bf254900b0e0d802562ebacb08441894ec52730bfe869c5178af878b21168b63352237bc8670c56e98737bb27589012f943e1517b291ac68aa9c101aa0ef871d1ef164aba27e7f7ceea4010a3e3fa89611454aa6ad513cfbf7a48fa13ef945606c862948fad46b2f8a5a052998f86a243f356cf4cdc889abad6851f5498a84409909b8507a18e81ee41d26180d64f7bb956b512d20f0e310446a25d4c3dbdb091758597c28b4e98e2019dbe3ab2bb8befd3f46d2a49e3924ae6536931b1124c4266e6fcc0e323330fccdc31e7c1900458c4c2db8c810156a845f26336a0e2bac20665f63454ae8a446eb4",
+    "registerTx": "0x9b65df09ce399ccd529d3721fd557f70cd426296dcb3d5bf4dacfec0b74f794b"
+  },
+  "demonstration": {
+    "messageHash": "0x5216e94573ea9db7f6ce560fdfea0c752b440ba013d4dbabd26be29cb11f80f0",
+    "falconMessage": "abi.encodePacked(messageHash) == the raw 32 bytes of messageHash",
+    "ecdsaLeg": "EIP-191 personal_sign of messageHash, recovered on-chain == registered ecdsaSigner",
+    "falconTool": {
+      "binary": "/root/falcon/x/falcon-round3/Reference_Implementation/falcon512/falcon512int/sign_tool",
+      "source": "NIST Falcon round-3 Reference_Implementation/falcon512int (crypto_sign_keypair / crypto_sign / crypto_sign_open)",
+      "entropy": "/dev/urandom (real system entropy; NOT the deterministic KAT DRBG)",
+      "selfVerify": "crypto_sign_open OPEN_RC=0 (0 == reference C accepts), MSG_MATCH=1",
+      "nonceBytes": 40,
+      "compSigBytes": 617,
+      "falconNonce": "0xa9f248c5b968d82b3967591a4a72b8991d0b6d97b1aeea78fd3bf8503d4bc6cd8ee99500f97230db",
+      "falconCompSig": "0xd0b513228711448a8ab8e5d37350765682ec24addb2467d99393b136a669d722f90b5b054bc741372c7f0182629e7465b668922adbedc0599e2d79adc4bbd8c59f4118e2c8a63d4e85a734d76e555d2b332c61d3eafbeef0e4f4de1e03bdb15c99169e199f7067bff22f946e9a490da85b7dce3a5f6e21397d661268fcbd4ede0d026d7af754b1342029cfd589f048d52df9933f1ffda889a05575cc8215e82cb32ea0b89ca6c195d3def1ec34cf1c507a667d62f25460aa7c0ce1c9f79477295b33ed532f60815d11652f3fa3a72a3d1e51c5dc56a00715b3680a7409cdffc032aa24071c8bfc16f883257999ea20ff11395931e6eedaccd84a4634a61df568e720ed939844dcfccda55446e8353d86186791263a96f5f99ab548d2af9bcd95cb70eb1b9286d7eb338d0b33892aa8b3ceef1dcdcbbb9d8214e9c4b195d462151239f2790c618385b2455132fbc3b9fa2528bdc6d84a65b5dfbe3769990a7eb8ebce88d0937f7d5154d1d979d8ca4f5987bbf52dfb19047f616dde4862ebe4e62d078a525b3c8268b2e6c8928caf7036e67e92e064d02cb581019c348ccbb2dc10e38ac72b16ca5392e0cd79ed66471b6f25d544a3c583a0316dd706affacef4e75f584650df2e583adbde68ba19c47a3efa5157536140a6e589175756ec37f0c8520d9f731c418873b63e8c0101de6238dd1f12be41316cd44d34907978463f3667ec1e39b76b40db7330671243197765939efff0bc483f797266ddc0e4d7b5e787c9f12fd17705bbc3243d8e5d26a5bc8b464938f4d120aa198d609f0919195c4e22fa6a7309b1a94052775dbc5e78b73483c2203744217c924dfb3e47faf5e74a491b05c7977690"
+    },
+    "ecdsaSigGood": "0x392550df0736452cdee7159342de42023adbeed4a996c8cd6e72ab998b3a1fe5316d1d3c720df13eee633b73cfa60f86d287b08d55156c222f457bcc6b679f201c",
+    "checkHybrid_ACCEPT": {
+      "ecdsaOk": true,
+      "falconOk": true,
+      "authorized": true
+    },
+    "checkHybrid_REJECT_tamperedFalcon": {
+      "ecdsaOk": true,
+      "falconOk": false,
+      "authorized": false
+    },
+    "checkHybrid_REJECT_wrongEcdsa": {
+      "ecdsaOk": false,
+      "falconOk": true,
+      "authorized": false
+    },
+    "authorizeTx": "0x6c8a92831300231aace84248f261ac925f6da2a74fdccae0f456dd78a0bae148",
+    "authorizeBlock": 8882256,
+    "authorizeGasUsed": "10299873",
+    "estimateGas": "10382785",
+    "eip7825Cap": "16777216",
+    "underCap": true,
+    "isAuthorized": true,
+    "authCount": "1"
+  },
+  "scopeNotes": [
+    "Defense-in-depth authorization for the classical-to-post-quantum transition: an action is authorized ONLY if a holder can produce BOTH a valid secp256k1 ECDSA signature AND a valid NIST Falcon-512 signature over the identical 32-byte message hash. Breaking one scheme alone is insufficient.",
+    "The Falcon-512 leg is verified by the LIVE, spec-complete on-chain AereFalcon512Verifier (0x4E8e9682...D8fFC): full SHAKE256 HashToPoint, 14-bit pubkey decode, comp_decode, negacyclic NTT multiply mod q=12289, centering and l2-norm bound. No trusted prover.",
+    "A Falcon-512 verify is ~10.5M gas, so the state-changing authorize lands UNDER the Fusaka EIP-7825 2^24 (16,777,216) per-tx cap and runs as an ordinary transaction (see demonstration.authorizeGasUsed / underCap).",
+    "checkHybrid is a view (eth_call) returning (ecdsaOk, falconOk, ok) so integrators can pre-flight and see exactly which leg passed. No owner/admin/upgrade; identity registration is permissionless and append-only."
+  ],
+  "deployedAt": "2026-07-10T06:32:40.011Z"
+}

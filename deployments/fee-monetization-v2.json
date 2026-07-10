@@ -1,0 +1,63 @@
+{
+  "network": "AERE mainnet",
+  "chainId": 2800,
+  "contract": "AereFeeMonetizationV2",
+  "replaces": "0x6b62DC6cC974F779354c953F41b64a7aB994dd98",
+  "replacesReason": "finding #1 HIGH: register(contractAddr,payout) had no control check -> anyone could squat a victim contract's dev-share fee stream and permanently DoS the real dev (no unregister path).",
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T09:31:20.696Z",
+  "address": "0xb560bdFB8b8B918012e6481e3bcF473c79c2a850",
+  "deployTx": "0x9b37a8b6d0ca0591bafd414383f003170a4aa646daf848c72360cf02b189c76b",
+  "deployBlock": 8903465,
+  "codeBytes": 9209,
+  "owner": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "treasury": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "probes": {
+    "OwnableProbe": {
+      "address": "0x82ae4F1D3F808d777d107b9fCd60Db0341B8A81A",
+      "owner": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+      "deployTx": "0x53096c56913afd25fc9c5eb8322cc71e035700f5f3f6607f3d7392a0a0e8d747",
+      "note": "Ownable owned by the deployer -> exercises the owner() control path (accept)."
+    },
+    "SelfRegisteringProbe": {
+      "address": "0xABEe8e953cC111536a8591b2D95301254105952b",
+      "deployTx": "0xe37ef5c15eb1cbea65c940e957fd8096f118047e3cdd17770cffb6f3d5e8f14a",
+      "note": "Calls register(address(this),...) -> exercises the self-registration control path (accept)."
+    }
+  },
+  "demonstration": {
+    "nonController_reject": {
+      "victim": "0xf0A13823A4bFa86358Fe30aaf1f44A36AcbCf399",
+      "note": "legacy AereOracle is Ownable owned by the Foundation, NOT the deployer",
+      "controlsContract_deployer": false,
+      "controlsContract_foundation": true,
+      "method": "eth_call register(legacyOracle, deployer)",
+      "revert": "Execution reverted (FeeMon: not controller)"
+    },
+    "owner_path_accept": {
+      "target": "0x82ae4F1D3F808d777d107b9fCd60Db0341B8A81A",
+      "controlsContract": true,
+      "registerTx": "0x76f710c1c81fd9d76a1aa78a9cb8de857595b5b4f2c9d0ec351e2dbdcce40ab8",
+      "tokenId": "1"
+    },
+    "self_path_accept": {
+      "target": "0xABEe8e953cC111536a8591b2D95301254105952b",
+      "selfRegisterTx": "0x365c6064d970c393fff0f5b613844c3bad3f2665d12bba6a0fd691a146abab06",
+      "tokenId": "2"
+    },
+    "unregister_and_reregister": {
+      "unregisterTx": "0x999f3baf532b5c2e84fbd55cc96b8e7b0f8e8f5c6e2ca04a2631db725e883689",
+      "tokenIdAfterUnregister": "0",
+      "nftBurned": true,
+      "reRegisterTx": "0x00d12de43b54c035ea34685fc616dadab1bf6f73b2fbb124dd01a9d3b4f5622b",
+      "newTokenId": "3"
+    },
+    "transferOwnershipTx": "0x6b051a2da2fa0f809c180de9d9b34f7aabe544ffac2dacb55c78112cb6b0a15a"
+  },
+  "scopeNotes": [
+    "V2 preserves permissionless monetization: any dev may register their OWN contract (self or as its Ownable owner); registration is NOT gated by the Foundation (not onlyOwner).",
+    "registerBatch(...) stays onlyOwner — a trusted Foundation bootstrap for its own protocol contracts, NOT a squat vector.",
+    "A contract that has renounced ownership (owner()==0) and does not self-register cannot be registered by a third party (safer than allowing a squat). It should register before renouncing, or self-register.",
+    "V1 (0x6b62DC...dd98) stays on-chain (37 Foundation bootstrap registrations, 0 pending rewards, harmless). Do NOT use it for external dev registration — it can be squatted."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "chainId": 2800,
+  "contract": "AereRollupValidity",
+  "roadmap": "validity (ZK) proofs for the rollup — on-chain settlement anchor for SP1 Groth16 validity proofs of AERE's rollup executor",
+  "address": "0x38772063572DF94E90351e44ccbBEefD5F497fbd",
+  "deployTx": "0xdbd28d4a2ca4f83dfa2dd4026010994252c2fb95267fa477f30d10b7d03ad306",
+  "deployBlock": 8880186,
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "codeBytes": 1872,
+  "deployedAt": "2026-07-10T06:15:15.091Z",
+  "constructorInputs": {
+    "sp1Verifier": "0x9ca479C8c52C0EbB4599319a36a5a017BCC70628",
+    "programVKey": "0x00c3973701a7fd9042633528a2c4bc1bbc5fdb91ac9cd3f1098c4048271984ad",
+    "genesisRoot": "0x80a993bc4434f4e6fdc70733d865bc0def270d30fb64d18f0a3c880a90a6e386"
+  },
+  "proofArtifact": {
+    "source": "/root/rollup-validity-proof.json",
+    "selector": "0x4388a21c",
+    "vkey": "0x00c3973701a7fd9042633528a2c4bc1bbc5fdb91ac9cd3f1098c4048271984ad",
+    "proofBytes": 356,
+    "publicValuesBytes": 160,
+    "prevRoot": "0x80a993bc4434f4e6fdc70733d865bc0def270d30fb64d18f0a3c880a90a6e386",
+    "postRoot": "0x256fa277e09ca25417ef603fc046bdd6ee954af5f6d2aa77732c5db30325e3ac",
+    "batchHash": "0x29de2aaf7f2eab2ff9b940215bc8c1da1f9b5bff8ee0c2e67ea7594c70ec0b7e",
+    "numTxns": 5
+  },
+  "epoch0Submission": {
+    "submitTx": "0xd4f8d858561bb4fb2d8f373ac88eb1e1608272e8d8dc43c5cd0442298012a4b0",
+    "submitBlock": 8880188,
+    "status": 1,
+    "estimateGas": "401929",
+    "eip7825Cap": "16777216",
+    "underCap": true
+  },
+  "readVerification": {
+    "SP1_VERIFIER": "0x9ca479C8c52C0EbB4599319a36a5a017BCC70628",
+    "PROGRAM_VKEY": "0x00c3973701a7fd9042633528a2c4bc1bbc5fdb91ac9cd3f1098c4048271984ad",
+    "GENESIS_ROOT": "0x80a993bc4434f4e6fdc70733d865bc0def270d30fb64d18f0a3c880a90a6e386",
+    "latestRoot": "0x256fa277e09ca25417ef603fc046bdd6ee954af5f6d2aa77732c5db30325e3ac",
+    "epochCount": "1",
+    "epoch[0].prevRoot": "0x80a993bc4434f4e6fdc70733d865bc0def270d30fb64d18f0a3c880a90a6e386",
+    "epoch[0].postRoot": "0x256fa277e09ca25417ef603fc046bdd6ee954af5f6d2aa77732c5db30325e3ac",
+    "epoch[0].batchHash": "0x29de2aaf7f2eab2ff9b940215bc8c1da1f9b5bff8ee0c2e67ea7594c70ec0b7e",
+    "epoch[0].numTxns": "5",
+    "batchToEpoch[batchHash]": "1"
+  },
+  "scopeNotes": [
+    "REAL SP1 v6 Groth16 validity proof, verified through the SP1VerifierGateway (selector 0x4388a21c) on-chain. submitEpoch reverts unless the gateway accepts the proof for PROGRAM_VKEY.",
+    "Proves the state transition of AERE's CURRENT rollup executor: a BOUNDED VM (Transfer/Sweep/Increment/AmmSwap over a balance/storage map). It is NOT arbitrary EVM bytecode.",
+    "postRoot is byte-identical to the production aere-block-stm executor's state root for the same 5-tx batch. Honest next step toward a full validity rollup: replace the guest VM with revm (separate multi-quarter effort).",
+    "No owner, no admin. SP1_VERIFIER, PROGRAM_VKEY and GENESIS_ROOT are immutable; epoch submission is permissionless and gated only by the zk proof plus prevRoot==latestRoot continuity."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "chainId": 2800,
+  "contract": "AereFalcon512Verifier",
+  "address": "0x4E8e9682329e646784fB3bd01430aA4bA54D8fFC",
+  "scheme": "NIST Falcon-512 (FIPS 206 / round-3) lattice signature verifier, fully on-chain: SHAKE256 HashToPoint, 14-bit public-key decode, compressed-signature (comp_decode) decode, negacyclic NTT multiply mod q=12289 in Z_q[x]/(x^512+1), centering, and l2-norm bound check (||(s1,s2)||^2 <= 34034726).",
+  "kat": {
+    "source": "falcon512-KAT.rsp (Falcon round-3 NIST submission)",
+    "rspSha256": "dd75c946fdedef4ec46a2bee7e10c65c9126f1a839b9ced6921fd45f7354b5cd",
+    "vector0": {
+      "mlen": 33,
+      "pkBytes": 897,
+      "sigBytes": 615,
+      "normSq": 28308410,
+      "bound": 34034726
+    },
+    "referenceVerify": "crypto_sign_open rc=0 (reference C accepts vector 0)"
+  },
+  "liveVerifyValid": true,
+  "liveVerifyTamperedRejected": true,
+  "liveVerifyVector1Valid": true,
+  "onChainVerifyTx": "0x3a1838deb9f1b4b26f7af5ef1b4609a8aea77a3ebe654e38151caeadfff4fd5c",
+  "onChainVerifyBlock": 8735205,
+  "onChainVerifyGasUsed": "10492455",
+  "onChainResult": true,
+  "deployTx": "0xa6432989f4646bc2f906b3c876363c7a213b1670a3e4d579a31bd72d59f73f13",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "deployedAt": "2026-07-09T09:54:07.009Z",
+  "supersedes": {
+    "contract": "AereLatticeVerifier",
+    "note": "n=64 demo ring-arithmetic core; this is the spec-complete Falcon-512 verifier."
+  }
+}

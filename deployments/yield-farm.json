@@ -1,0 +1,8 @@
+{
+  "AereYieldFarm": "0xF86Fb0Eb3262C4e93Dbb349d63023218a5Db713F",
+  "deployedAt": "2026-05-30T22:39:05.318Z",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "chainId": 2800,
+  "note": "Owner = Foundation. Foundation must call addPool(stakeToken, rewardPerSecond) for each LP pool and fund native AERE via fundRewards() or plain transfer."
+}

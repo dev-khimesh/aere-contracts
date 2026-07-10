@@ -1,0 +1,14 @@
+{
+  "chainId": 2800,
+  "contract": "AereZKScreen",
+  "version": "v3",
+  "address": "0x3A097A459FD26aC79573aCB5adB51430e473C2f1",
+  "sp1Verifier": "0x9ca479C8c52C0EbB4599319a36a5a017BCC70628",
+  "sp1VerifierVersion": "v6.1.0 (groth16 selector 0x4388a21c)",
+  "owner": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "supersedes": "0x140572e018C0342336dbaAa1713281c15678aFa7",
+  "fix": "root binding — submitProof requires extraDataHash == program.authorizedRoot (closes self-clear soundness break); + setAuthorizedRoot rotation + revoke",
+  "deployedAt": "2026-07-07T10:15:08.503Z",
+  "deployTx": "0xf527bdcf1ccdbf41db27237b1004699335078a66f6a04a630554bbd2e1b468f5"
+}

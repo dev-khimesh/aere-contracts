@@ -1,0 +1,11 @@
+{
+  "chainId": 2800,
+  "foundation": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+  "sp1Verifier": "0xE4E53a1eb1f6C40bBD334C191901dbf99BCb8af0",
+  "sp1VerifierVersion": "v4.0.0-rc.3",
+  "sp1VerifierHash": "0x11b6a09d63d255ad425ee3a7f6211d5ec63fbde9805b40551c3136275b6f4eb4",
+  "aereProofRegistry": "0x0b37c69689883CD1F8E61ce702CC4eAa83388cc9",
+  "deployedAt": "2026-05-31T20:29:58.389Z",
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "block": 2150412
+}

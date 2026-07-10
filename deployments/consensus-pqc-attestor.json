@@ -1,0 +1,94 @@
+{
+  "chainId": 2800,
+  "contract": "AereConsensusPQCAttestor",
+  "address": "0xf3681Aa6444F79562683C26f9d5c369A479c87dD",
+  "verifier": "0x4E8e9682329e646784fB3bd01430aA4bA54D8fFC",
+  "scope": "Post-quantum FINALITY-ATTESTATION layer. Runs ALONGSIDE Besu QBFT, which still signs blocks with ECDSA (secp256k1). This does NOT replace Besu's internal block signing (that would be a Besu Java consensus fork, out of scope) and is NOT 'post-quantum consensus'. Each registered validator additionally signs a finalized block's 32-byte hash with NIST Falcon-512; the signature is verified in full on-chain by AereFalcon512Verifier and bound to the validator by its registered Falcon public key (not by the ECDSA tx sender, which would defeat the post-quantum property). When at least two thirds of registered validators have a verified Falcon-512 attestation for the same (blockNumber, blockHash), the block is marked POST-QUANTUM FINALIZED. With three Foundation validators this is as centralized as AERE consensus is today; it decentralizes as the validator set grows (path to 7, then 21).",
+  "falconSigner": "NIST Falcon-512 round-3 reference C implementation (crypto_sign) built on the SP1 server; each signature self-verified by the reference crypto_sign_open (OPEN_RC=0) before submission.",
+  "totalValidators": 3,
+  "quorumThreshold": 2,
+  "validators": [
+    {
+      "address": "0x4bf6f91d84b37454544279cba152581ed6820044",
+      "falconPubKeyBytes": 897,
+      "falconSigBytes": 657,
+      "refVerifyOpenRc": 0,
+      "refVerifyMsgMatch": 1
+    },
+    {
+      "address": "0xb5e768cb3117ea25175f51aa956b48691025c2a8",
+      "falconPubKeyBytes": 897,
+      "falconSigBytes": 657,
+      "refVerifyOpenRc": 0,
+      "refVerifyMsgMatch": 1
+    },
+    {
+      "address": "0xf73bbbd26a82dbc769066550d8d4585eab2fc00d",
+      "falconPubKeyBytes": 897,
+      "falconSigBytes": 652,
+      "refVerifyOpenRc": 0,
+      "refVerifyMsgMatch": 1
+    }
+  ],
+  "attestedBlock": {
+    "number": 8817602,
+    "hash": "0x15971553447bc5f22c54ec250b3d5c6c8413675850b534571e88b62825d38bf7"
+  },
+  "postQuantumFinalized": true,
+  "finalizedAtAttestation": 2,
+  "finalizedAtChainBlock": 8818075,
+  "deployTx": "0x7810dcac0099a7c287645d4abb4f3a9930a3440087ef6530a555373761c505ce",
+  "registerTxs": [
+    {
+      "validator": "0x4bf6f91d84b37454544279cba152581ed6820044",
+      "tx": "0x0b1ac301733a36d34967c439fa4165ce26dca4cd52b806bfef02e3c54b0165d7",
+      "block": 8818066
+    },
+    {
+      "validator": "0xb5e768cb3117ea25175f51aa956b48691025c2a8",
+      "tx": "0x357910e6e9a9e3430dc50d71a9c5aedee324f57ad46bb70f588aee0665e9e59a",
+      "block": 8818068
+    },
+    {
+      "validator": "0xf73bbbd26a82dbc769066550d8d4585eab2fc00d",
+      "tx": "0x01f130686a4171fa30a918c9ed3a442b23a45b6d86702ae88deae39efe2d2767",
+      "block": 8818070
+    }
+  ],
+  "attestTxs": [
+    {
+      "validator": "0x4bf6f91d84b37454544279cba152581ed6820044",
+      "tx": "0x768e5a978c1c5ca2e8816becf96af2fa0839374351c1a371001e60dab8647930",
+      "block": 8818074,
+      "gasUsed": "10254586",
+      "attestCountAfter": 1,
+      "finalizedAfter": false
+    },
+    {
+      "validator": "0xb5e768cb3117ea25175f51aa956b48691025c2a8",
+      "tx": "0x1a6136475089a1eef753d9fbf8aa25abe4d41e9697ca414bc436bef6d7d702fa",
+      "block": 8818075,
+      "gasUsed": "10073510",
+      "attestCountAfter": 2,
+      "finalizedAfter": true
+    },
+    {
+      "validator": "0xf73bbbd26a82dbc769066550d8d4585eab2fc00d",
+      "tx": "0x427e051920b82145fe3db1a86ba88158da18c5b4e40b832d00ca73e6f5a75f6c",
+      "block": 8818077,
+      "gasUsed": "10013212",
+      "attestCountAfter": 3,
+      "finalizedAfter": true
+    }
+  ],
+  "daemonDemonstration": {
+    "note": "Second, independent post-quantum finality reached by the reference daemon (foundation-ops/pqc-attestor) itself: it watched a finalized block, Falcon-512-signed its hash via a remote signer (keys never left the signer host), and submitted attestBlock. Two validators -> two-thirds -> POST-QUANTUM FINALIZED.",
+    "block": { "number": 8819052, "hash": "0x1199c8f7048fd5c192bf29ba02befed378868c10ebe3e9ab55482f0578feb782" },
+    "attestTxs": [
+      { "validator": "0x4bf6f91d84b37454544279cba152581ed6820044", "tx": "0x87ee1cd4d9f03d4c1f09bf1a576c4a08769f63124d3579ad8bf68b01f28748d3", "gasUsed": "10038955", "attestCountAfter": 1, "finalizedAfter": false },
+      { "validator": "0xb5e768cb3117ea25175f51aa956b48691025c2a8", "tx": "0xe3fcce571cca808530ef655628cecae7ace900e42f7f3007b6300d87cb129214", "gasUsed": "10072348", "attestCountAfter": 2, "finalizedAfter": true }
+    ]
+  },
+  "deployer": "0xE04587e0c6da6a30a24EFe7d59701A2BfFb706d9",
+  "deployedAt": "2026-07-09T21:32:17.112Z"
+}

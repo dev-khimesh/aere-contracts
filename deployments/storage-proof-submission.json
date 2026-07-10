@@ -1,0 +1,26 @@
+{
+  "chainId": 2800,
+  "verifier": "0xF9a1A183bEb3147D88dA5927301683fEbFb9362E",
+  "submitTx": "0xe541c52bae3034f54dd6306fef17dcaf69a7a78a4cacffa6016a60a349936c54",
+  "submitStatus": 1,
+  "submitBlock": 8921209,
+  "gasUsed": "348345",
+  "estimateGas": "352277",
+  "eip7825Cap": "16777216",
+  "method": "submitProofWithExpectedRoot(bytes,bytes,bytes32)",
+  "recorded": {
+    "blockNumber": "8915939",
+    "account": "0x687933AE7ea4927867AC227F1b60d476003e6119",
+    "slot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "stateRoot": "0x515fce04f10472af5f100ff79bf2414f8924efb27304a5c5dc00e455464a92f3",
+    "value": "0x0000000000000000000000000243a4f47d44b40b65d33f20329de20d00c6f3c3",
+    "valueAsAddress": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+    "recordedAt": "1783684842"
+  },
+  "tamperRejection": {
+    "tamperedProof": "Execution reverted",
+    "tamperedPublicValues": "Execution reverted"
+  },
+  "signer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "submittedAt": "2026-07-10T12:00:42.579Z"
+}

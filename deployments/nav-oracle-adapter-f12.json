@@ -1,0 +1,55 @@
+{
+  "network": "AERE mainnet",
+  "chainId": 2800,
+  "contract": "AereNavOracleAdapter",
+  "finding": "F12",
+  "findingSummary": "AereLendingOracle FeedType.NavOracle called latestForAsset(bytes32) on the deployed AereNavOracle, which only stores Merkle reserve-snapshot roots (no per-asset price, no latestForAsset) -> configureFeed(NavOracle) reverted (dead path).",
+  "fixApproach": "Honest option (a): purpose-built OWNER-ATTESTED per-asset RWA NAV price adapter implementing latestForAsset(bytes32). The AereNavOracle cannot supply a per-unit price (its leaf is a total reserve amount, not a price, and a bytes32 key cannot recover a value from a root), so a passthrough adapter is impossible. A NavOracle feed now points at this adapter; NO AereLendingOracle redeploy needed.",
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T10:48:34.184Z",
+  "adapter": {
+    "address": "0xBb8bB6846d2440FdF0076fc5750baE11C2731D21",
+    "deployTx": "0x73e0ca150b1bc82fbea9bd433aa353a98cd459bffef7281d33d029dd57f6a0dc",
+    "deployBlock": 8912639,
+    "codeBytes": 1060,
+    "navOracleRef": "0xC8D12E44f10b03477330b35115b432750831fEBD",
+    "navOracleRefNote": "Recorded for provenance ONLY (its public Merkle reserve attestations back these assets). NEVER read to derive a price.",
+    "finalOwner": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3"
+  },
+  "demonstration": {
+    "twinLendingOracle": "0xd33068b29A710c12Db1c41e186E23dB0ce478926",
+    "twinDeployTx": "0xb9806c7c5ecd1b313fc26e5868ae2d2b82fcf6af202e68aab0575c886426c666",
+    "twinRuntimeCodeIdenticalToCanonical": true,
+    "canonicalLendingOracle": "0xc0f18A567067F1B84BDf75eDEbFaDdCBb70A4C49",
+    "canonicalNote": "AereLendingOracle has no immutables/constructor args (Ownable stores owner in storage), so the deployer-owned twin's runtime bytecode is byte-identical to the Foundation-owned canonical. The demonstrated configureFeed behaviour therefore holds for the canonical.",
+    "f12Reproduced": {
+      "call": "twin.configureFeed(asset, NavOracle, rawAereNavOracle, key, 86400, 0, 18)",
+      "revert": "Execution reverted",
+      "note": "The exact dead path: the real deployed AereNavOracle has no latestForAsset(bytes32)."
+    },
+    "f12Fixed": {
+      "setNavTx": "0xaef6748d90fa3fbea40c03982349d12db7cba88ff843ae7abaf9a24880402412",
+      "attestedKey": "0x0cb5495881879169a4242b1615cb35cfe4f924e40459ac24848a4697ea526b5f",
+      "attestedNav": "1020000000000000000",
+      "configureFeedTx": "0x0e75c2c9a32fe4ff3ae79b4c0db15e8848fffb7d7fb7f18a6d7666183097e88a",
+      "getPrice": "1020000000000000000",
+      "note": "Same configureFeed call, source = adapter -> SUCCEEDS; getPrice returns the normalised attested NAV."
+    },
+    "transferOwnershipTx": "0x6b912e59da11f23a3ba3ac3387bb18f4708886c10422e05441d3d9eee489272e"
+  },
+  "queuedFoundationActions": [
+    "AereNavOracleAdapter.setNav(<assetKey>, <18-dec NAV>) per RWA asset (Foundation, Ledger-signed).",
+    "AereLendingOracle.configureFeed(<rwaToken>, 1 (NavOracle), 0xBb8bB6846d2440FdF0076fc5750baE11C2731D21, <assetKey>, <staleness>, <maxDeviationBps>, 18) on the CANONICAL LendingOracle 0xc0f18A567067F1B84BDf75eDEbFaDdCBb70A4C49.",
+    {
+      "exampleCanonicalConfigureFeedCalldata": {
+        "to": "0xc0f18A567067F1B84BDf75eDEbFaDdCBb70A4C49",
+        "calldata": "0x5028ffd2000000000000000000000000000000000000000000000000000000000000dead0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000bb8bb6846d2440fdf0076fc5750bae11c2731d2149a73fbdf677d022272d579ac89c628d93c43af11ae7d9b9f1c828a47cb4f0db0000000000000000000000000000000000000000000000000000000000278d0000000000000000000000000000000000000000000000000000000000000001f40000000000000000000000000000000000000000000000000000000000000012"
+      }
+    }
+  ],
+  "scopeNotes": [
+    "No new token. Adapter holds no funds; it is a pure price-attestation surface.",
+    "The DEMO_KEY reading (DEMO:F12-BUIDL-NAV = 1.02e18) is a demonstration entry left on the now-Foundation-owned adapter; no production feed points at it. Foundation attests real assets via setNav.",
+    "F12 was LATENT (no NavOracle feed configured live; live lending feeds are ConstantOne), so nothing on-chain was broken — this makes the NavOracle feed type usable as designed."
+  ]
+}

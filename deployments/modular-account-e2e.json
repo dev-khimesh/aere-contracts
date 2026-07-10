@@ -1,0 +1,28 @@
+{
+  "chainId": 2800,
+  "startedAt": "2026-07-10T12:55:21.732Z",
+  "txs": {
+    "createAccount": "0x396f1fddae80b8bd6acbfa1b63785ff3a72765667327d19f91d9944dc76c6f3f",
+    "fundAccount": "0x5d682130674a8b8b4ebdbdea98d24a8c1911272d933b651a96d76bda15879651",
+    "installSessionValidator": "0x04be59c850ad29306386d81834d1aeea57970aaadbb97bfc3c546069b1d50779",
+    "sessionKeyUserOp": "0x967516fe90e2c0e59ad69ea97fecd6ff254fbe4fe8dbeb4b97971df78e65faca",
+    "rootFallbackUserOp": "0xfe6b89df0f18568a9e04221c430257b7bddc91549186eddd8a795e1584aa1aad",
+    "installRecoveryModule": "0x5aa1e914819be00e8132a192719fa700645a4b3fdb1e18c33868fa4abd86ca92",
+    "initiateRecovery": "0x7c708f6d6d9b195b90297bc2273aefac6dc6725248b7b51b066ecd3632b42712",
+    "supportRecovery": "0x545297491daea66416eba941e3174250f68a49582decb0dc972b8305f8dcbb45",
+    "executeRecoveryTimelockRevert": "0xf18f990acaf44463d049e0989e003351d8bfff27e7e29fcfcaa311d1f10f4cbe",
+    "cancelRecovery": "0x03849279ce8de6f2087c0480afd887d4f36fd238c6506ebbd6dbe1a93c26eb06"
+  },
+  "account": "0x06CBB79599EDb22C7c0612B5d62834Ae6E287F20",
+  "salt": "1783688121732",
+  "sessionKeyAddress": "0x0EE48ec9e2EE095Ce81e351457893EAAf8CB2CEC",
+  "sessionKeyUserOpHash": "0xcd60f43ac021c2dd2419c93ecb0f44ded30e7a832d18e4611806ed56695dcf5f",
+  "negativeScopeProbe": "reverted-as-expected (eth_call)",
+  "guardians": [
+    "0x6e074f28867c33185830AE65aa996D03D99eb31C",
+    "0x5D346f58A9d15ab7743a10bD4130A79b86bD9516"
+  ],
+  "proposedNewOwner": "0xFa1Eb227Bd1F05104bE0bB21a3f2094238E0d6D2",
+  "timelockRevertStatus": 0,
+  "finishedAt": "2026-07-10T12:55:29.188Z"
+}

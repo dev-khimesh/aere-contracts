@@ -1,0 +1,84 @@
+{
+  "network": "AERE mainnet",
+  "chainId": 2800,
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployedAt": "2026-07-10T10:28:25.333Z",
+  "replaces": {
+    "AereCompliancePool_v1": "0x79735c31F289F7A4d6Be3E02aaB70B544796D41d",
+    "note": "V1 pool had 0 deposits; superseded by a fresh empty V2. V1 stays on-chain, harmless."
+  },
+  "reusedSP1Verifier": "0xE2D3fa91b680E835c971761ba75Fde0204AEF95E",
+  "canonical": {
+    "AereCompliancePoolV2": "0xB144c923572E5Ac1B6B961C4ccfec36917173465",
+    "deployTx": "0xca77b3a125ac2c9ae3687031e40c7e3e216300158c5785b0583fa231dce5fb85",
+    "deployBlock": 8910143,
+    "read": {
+      "TOKEN": "0x7e84d7d66d5da4cfE46Da67CDEeB05B323e1f5e8",
+      "DENOMINATION": "1000000000000000000",
+      "FOUNDATION": "0x0243A4f47D44b40b65D33f20329dE20D00c6f3C3",
+      "VERIFIER": "0xE2D3fa91b680E835c971761ba75Fde0204AEF95E",
+      "ASSOCIATION_ROOT_CHALLENGE_WINDOW": "86400",
+      "CHALLENGE_BOND": "100000000000000000000",
+      "depositCount": "0",
+      "POOL_ID": "0x100bc0276cfe121913b849d9804a1575cb9894d7db22561eafe9a8ab50f747c8",
+      "latestDepositRoot": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "identityVsArtifactMasked": {
+      "match": true,
+      "onchainBytes": 7956,
+      "artifactBytes": 7956,
+      "immRegions": 26
+    },
+    "note": "Product pool. TOKEN=WAERE, DENOM=1 WAERE, FOUNDATION=Foundation multisig, VERIFIER=existing SP1 verifier, 24h challenge window. Merkle tree / deposit / withdraw / Travel-Rule logic identical to V1."
+  },
+  "identity": {
+    "canonicalEqualsTwinMasked": true,
+    "twinIdentity": {
+      "match": true,
+      "onchainBytes": 7956,
+      "artifactBytes": 7956,
+      "immRegions": 26
+    },
+    "method": "runtime bytecode compared after zeroing solc immutableReferences byte-ranges; proves identical logic across differing immutables (FOUNDATION, TOKEN, window)"
+  },
+  "demo": {
+    "twin": "0x736c249F458E9d0E0F97cD03427004a40a77337f",
+    "twinTx": "0x3e8b7638fc5e95f35e9d11c9ea117565ab4b31697d9c68224e763dd4da3b3f47",
+    "harnessToken": "0xd8EbF84293cE70B02c5ebf1c84a6A448E9Ef442f",
+    "challengeWindowSeconds": 20,
+    "note": "Deployer-owned twin (FOUNDATION=deployer, TOKEN=harness ERC20) so Foundation-only calls can be driven live. Byte-identical logic to the canonical (masked compare above).",
+    "upheld": {
+      "root": "0x4aa2fc1ebb164ffb18e479a52876a4f8b7c32214cad973ee3e48c8d943708588",
+      "proposeTx": "0x58d09805fa6c391ca4a1de7631b6a744240937a534072f2d4bf6ed397549c6bf",
+      "challengeTx": "0x58d09805fa6c391ca4a1de7631b6a744240937a534072f2d4bf6ed397549c6bf",
+      "reclaimTx": "0x609d20afd7932c07cdfdfe20e5468c2cd671bd4e4eeebd3bca8449ab6dc88a94",
+      "bondRefunded": "100000000000000000000",
+      "challengerWholeAgain": true,
+      "rootRejected": true,
+      "poolHeldAfter": "0",
+      "reclaimBeforeWindowRevert": "Execution reverted",
+      "dismissAfterWindowRevert": "Execution reverted",
+      "publishRejectedRevert": "Execution reverted"
+    },
+    "dismissed": {
+      "root": "0x51f94bd74b3d1052c130261742488a08c5b17bfa4a5559b218d440f22818a380",
+      "challengeTx": "0x749e5a48367808f8ff61c4e7f5bd31b450a7046675cf04d151847a3499930bcd",
+      "dismissTx": "0x45d452e3cc7f4bc234b3143c406a3e1381f321e5a4538b121012a3480bd3c6f7",
+      "burnedToDead": "100000000000000000000",
+      "challengerRefunded": "0",
+      "dismissCount": "1"
+    },
+    "dismissedRootPublishTx": "0x41117e014d04363f3c8a0d1af78996b9c122452dd2e81d2fdd57c6710e822b1e",
+    "dismissedRootValid": true
+  },
+  "fix": "F8 challenge bond unrecoverable: challengeAssociationRoot still pulls the 100-token bond; a DISMISSED (Foundation dismisses within the window) challenge is burned to dEaD exactly as V1 (anti-grief preserved); an UPHELD challenge (Foundation does NOT dismiss within ASSOCIATION_ROOT_CHALLENGE_WINDOW) can be finalised by anyone via reclaimUpheldChallenge — the bond is REFUNDED and the root is permanently rejected (safe default; a questioned set is never published).",
+  "residualRisk": [
+    "Liveness assumption on the Foundation: it must dismiss BASELESS challenges within the challenge window, otherwise the challenge stands (root rejected, bond refunded). This is a fail-safe toward challengers and strictly better than V1, where honest challengers always lost. A griefer challenging a valid set still loses the bond (dismissed=burned).",
+    "ASSOCIATION_ROOT_CHALLENGE_WINDOW is now a constructor immutable (was a 24h constant) so the demo twin could use a short window. The canonical uses 24h, matching V1 semantics. Tree parameters (TREE_DEPTH, ZERO_VALUE, keccak hashing) are unchanged, preserving SP1 circuit compatibility.",
+    "MAX_DISMISSALS_PER_ROOT=2 retained from V1 (caps repeated dismiss cycles)."
+  ],
+  "scopeNotes": [
+    "NO NEW PRODUCT TOKEN. The harness ERC20 (CPDEMO) is a throwaway test fixture. The canonical pool denominates in existing WAERE.",
+    "AereCompliancePool V1 (0x79735c31F289F7A4d6Be3E02aaB70B544796D41d) stays on-chain (0 deposits, harmless). Point deposits/withdrawals at V2."
+  ]
+}

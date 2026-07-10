@@ -1,0 +1,22 @@
+{
+  "chainId": 2800,
+  "contract": "AereStorageProofVerifier",
+  "role": "zk storage-proof coprocessor primitive (SP1 Groth16 via SP1VerifierGateway)",
+  "address": "0xF9a1A183bEb3147D88dA5927301683fEbFb9362E",
+  "sp1Verifier": "0x9ca479C8c52C0EbB4599319a36a5a017BCC70628",
+  "sp1VerifierVersion": "v6.1.0 (groth16 selector 0x4388a21c), gateway routes by selector",
+  "programVKey": "0x0015e599f5115a444c6ee141dbebabd03581e8b97c971c74c6224b703d8eb659",
+  "owner": "none (immutable, no admin)",
+  "deployer": "0xbeB33D20dFBBD49eC7AC1F617667f1f02dfd6465",
+  "deployTx": "0x2230eb02e3d1e08a65b810baa3bd9b52c7deee21def7bdc291e2bd20aa679861",
+  "deployBlock": 8921187,
+  "gasUsed": "425492",
+  "honestScope": "Proves value V is the content of slot S of account A in the trie whose root is the GIVEN stateRoot. It does NOT establish that stateRoot is the canonical root of blockNumber; blockNumber is metadata. Canonicity is the caller's responsibility: derive stateRoot from a recent BLOCKHASH (~256 blocks) or EIP-2935 history storage (~8191 blocks), or a dedicated block-hash-anchor oracle for older blocks (a separate follow-on, NOT included here). submitProofWithExpectedRoot moves the canonicity check to the call site.",
+  "submitFunctions": {
+    "submitProof": "submitProof(bytes publicValues, bytes proof) -> records (blockNumber,account,slot) => {stateRoot,value}",
+    "submitProofWithExpectedRoot": "submitProofWithExpectedRoot(bytes publicValues, bytes proof, bytes32 expectedStateRoot) -> same, reverts unless proof's stateRoot == expectedStateRoot",
+    "verify": "verify(bytes publicValues, bytes proof) view -> (blockNumber,stateRoot,account,slot,value); records nothing",
+    "getProven": "getProven(uint256 blockNumber, address account, bytes32 slot) view -> (bool exists, bytes32 stateRoot, bytes32 value, uint64 at)"
+  },
+  "deployedAt": "2026-07-10T12:00:31.383Z"
+}
