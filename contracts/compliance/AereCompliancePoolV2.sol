@@ -313,8 +313,8 @@ contract AereCompliancePoolV2 is MerkleTreeWithHistoryV2, ReentrancyGuard {
         delete associationRootChallenger[root];
         delete associationRootChallengedAt[root];
         if (challenger != address(0)) {
-            // burn the provably-bad challenger's bond (best-effort)
-            BOND_TOKEN.transfer(CHALLENGE_BOND_BURN, CHALLENGE_BOND);
+            // CRITICAL FIX (ported from V1): check bond transfer return value.
+            if (!BOND_TOKEN.transfer(CHALLENGE_BOND_BURN, CHALLENGE_BOND)) revert TransferFailed();
         }
         emit AssociationRootChallengeDismissed(root, challenger, associationRootDismissCount[root]);
         emit AssociationRootProposed(root, uint64(block.timestamp) + ASSOCIATION_ROOT_CHALLENGE_WINDOW);

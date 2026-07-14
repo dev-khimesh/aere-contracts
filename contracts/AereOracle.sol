@@ -63,6 +63,10 @@ contract AereOracle is Ownable {
     function submit(bytes32 symbol, uint128 price) external {
         require(isReporter[msg.sender], "not reporter");
         require(price > 0, "price");
+        // LOW FIX: sanity-check price magnitude — prices should be in 8-decimals
+        // (e.g. BTC/USD ≈ 67,000_00000000). A zero or dust price indicates
+        // a misconfigured feed and would silently corrupt all dependent protocols.
+        require(price >= 1e4, "price too low");
         if (!_knownSymbol[symbol]) { _knownSymbol[symbol] = true; symbols.push(symbol); emit SymbolAdded(symbol); }
         submissions[symbol][msg.sender] = Submission(price, uint64(block.timestamp));
         emit PriceSubmitted(symbol, msg.sender, price, uint64(block.timestamp));

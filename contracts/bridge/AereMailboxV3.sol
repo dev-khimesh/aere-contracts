@@ -275,6 +275,7 @@ contract AereMailboxV3 is Ownable, ReentrancyGuard {
     /// Inbound verification: owner-managed ECDSA validator set (same
     /// operational model as the live AereMessenger, so the existing relayer
     /// design carries over; Foundation rotates the set).
+    uint8 public constant MAX_VALIDATORS = 20;
     address[] public validators;
     mapping(address => bool) public isValidator;
     uint8 public threshold = 1;
@@ -478,11 +479,13 @@ contract AereMailboxV3 is Ownable, ReentrancyGuard {
     // ───────────────────── Admin ─────────────────────
 
     function setDefaultHook(address _hook) external onlyOwner {
+        require(_hook != address(this), "AereMailboxV3: cannot self-reference");
         defaultHook = IPostDispatchHookV3(_hook);
         emit DefaultHookSet(_hook);
     }
 
     function setRequiredHook(address _hook) external onlyOwner {
+        require(_hook != address(this), "AereMailboxV3: cannot self-reference");
         requiredHook = IPostDispatchHookV3(_hook);
         emit RequiredHookSet(_hook);
     }
@@ -490,6 +493,7 @@ contract AereMailboxV3 is Ownable, ReentrancyGuard {
     function addValidator(address v) external onlyOwner {
         require(v != address(0), "AereMailboxV3: zero validator");
         require(!isValidator[v], "AereMailboxV3: already added");
+        require(validators.length < MAX_VALIDATORS, "AereMailboxV3: max validators reached");
         isValidator[v] = true;
         validators.push(v);
         emit ValidatorAdded(v);

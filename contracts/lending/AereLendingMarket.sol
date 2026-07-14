@@ -216,8 +216,12 @@ contract AereLendingMarket is Ownable, ReentrancyGuard {
         // Reset before external call (CEI).
         pendingSinkFee = 0;
         // Use forceApprove pattern: zero then set, to support USDT-like tokens.
-        DEBT_TOKEN.approve(SINK, 0);
-        DEBT_TOKEN.approve(SINK, amount);
+        // LOW FIX: use low-level call for approve (same pattern as _approveAsset)
+        // to handle tokens that don't return a bool (USDT, etc.).
+        (bool ok1,) = address(DEBT_TOKEN).call(abi.encodeWithSelector(0x095ea7b3, SINK, 0));
+        if (!ok1) revert TransferFailed();
+        (bool ok2,) = address(DEBT_TOKEN).call(abi.encodeWithSelector(0x095ea7b3, SINK, amount));
+        if (!ok2) revert TransferFailed();
         (bool ok, ) = SINK.call(abi.encodeWithSignature("flush(address,uint256)", address(DEBT_TOKEN), amount));
         if (!ok) {
             // Restore so a later call can retry.
@@ -462,7 +466,12 @@ contract AereLendingMarket is Ownable, ReentrancyGuard {
     }
 
     function _price(address asset) internal view returns (uint256) {
-        return IAereOracleAdapterLending(ORACLE).getPrice(asset);
+        uint256 p = IAereOracleAdapterLending(ORACLE).getPrice(asset);
+        // MEDIUM FIX: oracle must return a non-zero price — zero causes
+        // silent div-by-zero in health/liquidation calculations, making
+        // every position appear healthy or liquidatable depending on context.
+        require(p > 0, "zero price");
+        return p;
     }
 
     function _availableLiquidity() internal view returns (uint256) {
